@@ -1,23 +1,30 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.js
 
 # testing
-/coverage
+coverage/
 
 # production
 /build
+dist/
 
-# misc
-.DS_Store
+# environment variables (only the example file is versioned)
+.env
+.env.*
+!.env.example
 
-.env.development.local
-.env.test.local
-.env.production.local
+# design reference, kept only on the local machine
+/layout/
 
+# logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
