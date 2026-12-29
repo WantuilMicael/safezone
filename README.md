@@ -1,53 +1,59 @@
-# Registro de Manchas Criminais
+# SafeZone: Registro de Manchas Criminais
 
-Este é um projeto desenvolvido em React com o objetivo de registrar e visualizar manchas criminais em uma interface interativa e fácil de usar. O projeto foi criado como parte da iniciação científica da **Faculdade Candido Mendes**.
+Aplicação web para registrar e visualizar manchas criminais em uma interface interativa e fácil de usar. O projeto foi criado como parte da iniciação científica da **Faculdade Candido Mendes**.
 
-![Imagem do Dash](https://raw.githubusercontent.com/WantuilMicael/safezone/refs/heads/master/public/safezone.png)
+![Tela inicial do SafeZone](public/safezone.png)
 
-## Tecnologias Utilizadas
+> **Em reestruturação.** O projeto está sendo transformado em uma aplicação full stack. Acompanhe as etapas no [roadmap](docs/roadmap.md).
 
-- **React**: Biblioteca JavaScript para construção da interface do usuário.
-- **Yarn**: Gerenciador de pacotes para instalação e gerenciamento de dependências.
-- **HTML5 e CSS3**: Para estrutura e estilização da página.
-- **API Google Maps**: Para o mapa, foi utiliza a API do Google Maps
+## Tecnologias
+
+- **React 18** com Create React App
+- **React Router** para a navegação
+- **API do Google Maps** para o mapa
+- **Yarn** para gerenciar as dependências
 
 ## Funcionalidades
 
-- Registro de manchas criminais por região.
-- Visualização de manchas criminais registradas.
-- Interatividade para explorar dados de forma eficiente.
-- Pagina de noticias
-- Pagina para contatos
+| Funcionalidade | Situação |
+|---|---|
+| Mapa na página inicial | Disponível, requer chave do Google Maps |
+| Páginas Notícias, Quem Somos e Fale Conosco | Disponíveis, com conteúdo fixo |
+| Registro de ocorrências | Somente a tela |
+| Login e cadastro | Somente a tela |
+| Envio de mensagem pelo Fale Conosco | Somente a tela |
 
 ## Pré-requisitos
 
-Antes de começar, certifique-se de ter as seguintes ferramentas instaladas:
+- [Node.js](https://nodejs.org/) 18 ou superior
+- [Yarn](https://yarnpkg.com/) 1.x
 
-- [Node.js](https://nodejs.org/) (versão recomendada: 18+)
-- [Yarn](https://yarnpkg.com/)
+## Como rodar
 
-## Como Rodar o Projeto
+1. Clone o repositório e acesse a pasta:
 
-1. Crie o arquivo para utilizar a API
+   ```bash
+   git clone https://github.com/WantuilMicael/safezone.git
+   cd safezone
+   ```
 
-    crie o arquivo .env.local para utilizar a API do Google Maps
+2. Crie o arquivo de configuração e preencha a chave do Google Maps:
 
-2. Clone este repositório:
+   ```bash
+   cp .env.example .env.local
+   ```
 
-    bash git clone https://github.com/seu-usuario/nome-do-repositorio.git
+3. Instale as dependências e inicie o projeto:
 
-3. Acesse o diretório do projeto:
+   ```bash
+   yarn install
+   yarn start
+   ```
 
-    cd nome-do-repositorio
+4. Acesse <http://localhost:3000>.
 
-4. Instale as dependências:
+## Documentação
 
-    yarn install
-
-5. Inicie o servidor de desenvolvimento:
-
-    yarn start
-
-6. Abra o navegador e acesse:
-
-   http://localhost:3000
+- [Fluxo de trabalho](docs/fluxo-de-trabalho.md): branches, commits e documentação
+- [Roadmap](docs/roadmap.md): etapas da reestruturação e problemas conhecidos
+- [Changelog](CHANGELOG.md): histórico de mudanças
