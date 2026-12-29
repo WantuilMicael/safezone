@@ -8,9 +8,6 @@ services:
       target: dev
     ports:
       - "3000:3000"
-    env_file:
-      - path: .env.local
-        required: false
     environment:
       # File changes on Windows are only detected by polling
       CHOKIDAR_USEPOLLING: "true"

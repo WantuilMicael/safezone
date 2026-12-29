@@ -15,11 +15,8 @@ FROM source AS dev
 EXPOSE 3000
 CMD ["yarn", "dev", "--host", "0.0.0.0"]
 
-# Production build. The Google Maps key is embedded in the public bundle,
-# so it must be restricted by domain in the Google Cloud console.
+# Production build
 FROM source AS build
-ARG VITE_GOOGLE_MAPS_API_KEY=""
-ENV VITE_GOOGLE_MAPS_API_KEY=$VITE_GOOGLE_MAPS_API_KEY
 RUN yarn build
 
 # Static files served by Nginx as a non-root user

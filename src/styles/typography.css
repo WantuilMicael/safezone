@@ -1,0 +1,86 @@
+.headline-lg,
+.headline-md {
+  font-family: var(--font-headline);
+  font-weight: 700;
+}
+
+.headline-lg {
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.25px;
+}
+
+.headline-md {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.15px;
+}
+
+.title-lg {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.title-md {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.body-lg {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.label-sm {
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+}
+
+.mono-lg,
+.mono-sm {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-lg {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+.mono-sm {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-secondary {
+  color: var(--color-secondary);
+}

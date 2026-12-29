@@ -9,7 +9,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 1 | `chore/project-setup` | Configuração do repositório e documentação | Concluída |
 | 2 | `chore/docker-setup` | Aplicação atual rodando no Docker | Concluída |
 | 3 | `refactor/vite-typescript` | Migração para Vite e TypeScript, nova estrutura de pastas | Concluída |
-| 4 | `feat/new-layout` | Telas e modais conforme o novo layout | Pendente |
+| 4 | `feat/new-layout` | Telas e modais conforme o novo layout | Em homologação |
 | 5 | `feat/api-base` | API e banco de dados | Pendente |
 | 6 | `feat/auth` | Cadastro e login | Pendente |
 | 6 | `feat/occurrences` | Registro de ocorrências, mapa e indicadores | Pendente |
@@ -19,11 +19,11 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 
 ## Problemas conhecidos
 
-- Login, cadastro e registro de ocorrência ainda não têm ação.
-- O Fale Conosco recarrega a página e expõe os dados digitados na URL.
-- O indicador "Eventos por habitantes" mostra 1,4%, mas os números exibidos resultam em cerca de 0,01%.
+- Login, cadastro, registro de ocorrência e Fale Conosco ainda não enviam dados. As telas avisam o usuário.
+- As ocorrências do mapa são exemplos do layout e devem ser substituídas por dados reais antes da publicação.
+- Endereços inexistentes mostram uma página sem conteúdo.
 
-## Decisões pendentes
+## Decisões tomadas
 
-- Provedor do mapa: Google Maps ou Leaflet com OpenStreetMap (até a etapa 4).
-- Tom de vermelho: `#8F1F1F` da paleta ou `#9F1F1F` das telas (até a etapa 4).
+- Mapa: Leaflet com OpenStreetMap.
+- Tom de vermelho: `#9F1F1F`, usado nas telas do layout.

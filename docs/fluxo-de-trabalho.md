@@ -50,4 +50,4 @@ Toda modificação deve:
 ## Arquivos que não vão para o GitHub
 
 - `layout/`: referência visual das telas, mantida somente na máquina local.
-- `.env*`: configurações e chaves. Somente o `.env.example` é versionado.
+- `.env*`: configurações e chaves. Se houver variáveis, crie um `.env.example` sem os valores.
