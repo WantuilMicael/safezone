@@ -21,9 +21,9 @@ Sem a chave, o site funciona, mas o mapa mostra uma mensagem de erro.
 docker compose up --build
 ```
 
-Acesse <http://localhost:3000>. Alterações em `src/` e `public/` aparecem automaticamente.
+Acesse <http://localhost:3000>. Alterações em `src/`, `public/` e `index.html` aparecem automaticamente.
 
-- Depois de mudar `package.json` ou `yarn.lock`, execute novamente com `--build`.
+- Depois de mudar dependências ou arquivos de configuração da raiz, execute novamente com `--build`.
 - Depois de mudar o `.env.local`, execute `docker compose up` novamente.
 - Para encerrar: `docker compose down`.
 

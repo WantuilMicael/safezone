@@ -1,0 +1,23 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #f8f9fa;
+}
+
+button {
+  cursor: pointer;
+}
+
+.page-container {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh;
+  align-items: center; /* Centraliza horizontalmente o container principal */
+  justify-content: center; /* Opcional: pode centralizar verticalmente */
+}

@@ -13,9 +13,8 @@ services:
         required: false
     environment:
       # File changes on Windows are only detected by polling
-      WATCHPACK_POLLING: "true"
-      # The browser is opened by the user, not by the container
-      BROWSER: none
+      CHOKIDAR_USEPOLLING: "true"
     volumes:
       - ./src:/app/src
       - ./public:/app/public
+      - ./index.html:/app/index.html

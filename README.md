@@ -8,7 +8,7 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
 
 ## Tecnologias
 
-- **React 18** com Create React App
+- **React 18** e **TypeScript**, com **Vite**
 - **React Router** para a navegação
 - **API do Google Maps** para o mapa
 - **Yarn** para gerenciar as dependências
@@ -55,6 +55,7 @@ A versão de produção e outros detalhes estão em [docs/docker.md](docs/docker
 
 ## Documentação
 
+- [Arquitetura](docs/arquitetura.md): estrutura de pastas, rotas e convenções
 - [Docker](docs/docker.md): desenvolvimento e produção em containers
 - [Fluxo de trabalho](docs/fluxo-de-trabalho.md): branches, commits e documentação
 - [Roadmap](docs/roadmap.md): etapas da reestruturação e problemas conhecidos

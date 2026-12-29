@@ -2,6 +2,10 @@
 *
 !package.json
 !yarn.lock
+!index.html
+!vite.config.ts
+!tsconfig.json
+!eslint.config.js
 !public/
 !src/
 !docker/nginx.conf
