@@ -9,7 +9,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 1 | `chore/project-setup` | Configuração do repositório e documentação | Concluída |
 | 2 | `chore/docker-setup` | Aplicação atual rodando no Docker | Concluída |
 | 3 | `refactor/vite-typescript` | Migração para Vite e TypeScript, nova estrutura de pastas | Concluída |
-| 4 | `feat/new-layout` | Telas e modais conforme o novo layout | Em homologação |
+| 4 | `feat/new-layout` | Telas e modais conforme o novo layout | Concluída |
 | 5 | `feat/api-base` | API e banco de dados | Pendente |
 | 6 | `feat/auth` | Cadastro e login | Pendente |
 | 6 | `feat/occurrences` | Registro de ocorrências, mapa e indicadores | Pendente |
