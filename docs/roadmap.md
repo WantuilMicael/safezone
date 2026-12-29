@@ -6,7 +6,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | Etapa | Branch | Entrega | Situação |
 |---|---|---|---|
 | 0 | - | Branches `main` e `developer` | Concluída |
-| 1 | `chore/project-setup` | Configuração do repositório e documentação | Em homologação |
+| 1 | `chore/project-setup` | Configuração do repositório e documentação | Concluída |
 | 2 | `chore/docker-setup` | Aplicação atual rodando no Docker | Pendente |
 | 3 | `refactor/vite-typescript` | Migração para Vite e TypeScript, nova estrutura de pastas | Pendente |
 | 4 | `feat/new-layout` | Telas e modais conforme o novo layout | Pendente |
