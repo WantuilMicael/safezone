@@ -7,7 +7,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 |---|---|---|---|
 | 0 | - | Branches `main` e `developer` | Concluída |
 | 1 | `chore/project-setup` | Configuração do repositório e documentação | Concluída |
-| 2 | `chore/docker-setup` | Aplicação atual rodando no Docker | Pendente |
+| 2 | `chore/docker-setup` | Aplicação atual rodando no Docker | Em homologação |
 | 3 | `refactor/vite-typescript` | Migração para Vite e TypeScript, nova estrutura de pastas | Pendente |
 | 4 | `feat/new-layout` | Telas e modais conforme o novo layout | Pendente |
 | 5 | `feat/api-base` | API e banco de dados | Pendente |
@@ -21,7 +21,6 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 
 - Login, cadastro e registro de ocorrência ainda não têm ação.
 - O Fale Conosco recarrega a página e expõe os dados digitados na URL.
-- A logo não carrega em Linux: o código pede `logo.png` e o arquivo é `Logo.png`.
 - O indicador "Eventos por habitantes" mostra 1,4%, mas os números exibidos resultam em cerca de 0,01%.
 
 ## Decisões pendentes
