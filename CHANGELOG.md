@@ -7,7 +7,6 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
-- `.env.example` com as variáveis de ambiente necessárias.
 - `CLAUDE.md` com o contexto e as regras de trabalho do projeto.
 - `docs/fluxo-de-trabalho.md` com o fluxo de branches, commits e documentação.
 - `docs/roadmap.md` com as etapas da reestruturação.
@@ -17,6 +16,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - `docs/arquitetura.md` com a estrutura de pastas, rotas e convenções.
 - Layout único com cabeçalho e rodapé, e componente `Modal` compartilhado.
 - Comandos `yarn typecheck` e `yarn lint`.
+- Filtros por tipo, detalhes da ocorrência e zoom no mapa.
+- Menu recolhido em telas pequenas.
+- Aviso nos formulários que ainda não enviam dados.
 
 ### Alterado
 
@@ -26,17 +28,26 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - README atualizado com o estado atual do projeto e as instruções de configuração.
 - Create React App substituído por Vite, e código convertido para TypeScript.
 - Pastas e componentes reorganizados e com nomes padronizados em inglês.
-- Variável `REACT_APP_GOOGLE_MAPS_API_KEY` renomeada para `VITE_GOOGLE_MAPS_API_KEY`.
 - Comando `yarn start` substituído por `yarn dev`.
 - Idioma e descrição da página, e nome e ícones do `manifest.json`, corrigidos.
+- Telas e janelas refeitas conforme o novo layout, adaptadas a celular e tablet.
+- Google Maps substituído por Leaflet com OpenStreetMap, que dispensa chave.
+- Fale Conosco pede celular e CEP no lugar de cidade e estado.
+- Fontes servidas pelo próprio site.
 
 ### Corrigido
 
 - Logo não carregava em Linux: `public/Logo.png` renomeado para `public/logo.png`.
 - Classes CSS repetidas em arquivos diferentes foram unificadas.
 - O rodapé podia ficar por cima do cabeçalho e da janela de login.
+- O Fale Conosco recarregava a página e expunha os dados digitados na URL.
+- Indicador "Eventos por habitantes" mostrava 1,4%. O valor agora é calculado: 0,01%.
+- Janelas podem ser fechadas com Esc e prendem o foco do teclado.
+- Campos de formulário associados aos seus rótulos.
 
 ### Removido
 
 - `.env.local` deixa de ser versionado. O arquivo não continha chave válida.
 - Dependências de teste e `web-vitals`, que não eram usadas. Os testes entram na etapa 7.
+- Imagens antigas e sem uso de `public/`.
+- Variável da chave do Google Maps e arquivo `.env.example`, que ficou sem conteúdo.

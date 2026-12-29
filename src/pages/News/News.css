@@ -1,58 +1,78 @@
-.noticias-page {
-  font-family: Arial, sans-serif;
+.news-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.news-subtitle {
+  margin-top: 6px;
+}
+
+.news-back {
+  color: var(--color-primary);
+}
+
+.news-list {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  gap: var(--space-lg);
+}
+
+.news-article {
+  display: grid;
   align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
 }
 
-.noticias-content {
-  padding: 20px;
-  margin-top: 100px; /* Para evitar sobreposição da navbar */
-  margin-left: 20px; /* Ajuste para alinhar o conteúdo à esquerda */
-}
-
-.noticias-content h1 {
-  text-align: left; /* Alinha o título à esquerda */
-  font-size: 20px;
-  color: #333;
-  margin-bottom: 20px;
-}
-
-.noticia-card {
+.news-article-content {
   display: flex;
-  align-items: flex-start; /* Alinha o conteúdo do card no topo */
-  background-color: white;
-  padding: 20px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  width: 90%; /* Ajusta a largura dos cards */
-  max-width: 1400px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
 }
 
-.noticia-card img {
-  width: 300px; /* Define a largura fixa da imagem */
-  height: 200px; /* Define a altura fixa da imagem */
-  border-radius: 8px;
-  margin-right: 20px; /* Espaçamento entre a imagem e o texto */
+.news-article-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.news-article-title {
+  text-wrap: balance;
+}
+
+.news-article-text {
+  max-width: 65ch;
+}
+
+.news-article-button {
+  margin-top: var(--space-xs);
+  padding: 7px var(--space-md);
+}
+
+.news-article-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
   object-fit: cover;
 }
 
-.noticia-card-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
+@media (min-width: 1024px) {
+  .news-article {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
 
-.noticia-card-content h2 {
-  margin-top: 0;
-  font-size: 1.2rem;
-  color: #333;
-}
+  .news-article-content {
+    grid-column: span 8;
+  }
 
-.noticia-card-content p {
-  margin: 10px; /* Remove a margem para ajustar melhor o layout */
-  font-size: 1rem;
-  color: #666;
+  .news-article-image {
+    grid-column: span 4;
+  }
 }
