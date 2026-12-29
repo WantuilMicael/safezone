@@ -1,0 +1,80 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String   @db.VarChar(120)
+  email        String   @unique @db.VarChar(254)
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("users")
+}
+
+enum OccurrenceType {
+  VEHICLE_ROBBERY    @map("vehicle_robbery")
+  MASS_ROBBERY       @map("mass_robbery")
+  THEFT              @map("theft")
+  PEDESTRIAN_ROBBERY @map("pedestrian_robbery")
+
+  @@map("occurrence_type")
+}
+
+/// Reports are anonymous: this table must never reference the user or store
+/// data that identifies who made the report.
+model Occurrence {
+  id           String         @id @default(uuid()) @db.Uuid
+  type         OccurrenceType
+  description  String?        @db.VarChar(2000)
+  zipCode      String?        @map("zip_code") @db.Char(8)
+  address      String         @db.VarChar(200)
+  neighborhood String         @db.VarChar(120)
+  city         String         @db.VarChar(120)
+  state        String         @db.VarChar(60)
+  latitude     Decimal?       @db.Decimal(9, 6)
+  longitude    Decimal?       @db.Decimal(9, 6)
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([type, createdAt])
+  @@index([createdAt])
+  @@map("occurrences")
+}
+
+model News {
+  id          String   @id @default(uuid()) @db.Uuid
+  slug        String   @unique @db.VarChar(160)
+  category    String   @db.VarChar(60)
+  title       String   @db.VarChar(200)
+  summary     String   @db.VarChar(500)
+  content     String
+  imageUrl    String   @map("image_url") @db.VarChar(500)
+  imageAlt    String   @map("image_alt") @db.VarChar(200)
+  publishedAt DateTime @map("published_at") @db.Date
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([publishedAt])
+  @@map("news")
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(120)
+  email     String   @db.VarChar(254)
+  phone     String?  @db.VarChar(20)
+  zipCode   String?  @map("zip_code") @db.Char(8)
+  message   String   @db.VarChar(5000)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@map("contact_messages")
+}

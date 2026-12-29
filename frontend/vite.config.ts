@@ -6,5 +6,7 @@ export default defineConfig({
   server: {
     port: 3000,
     strictPort: true,
+    // "api" is the name of the API service in compose.yaml
+    proxy: { '/api': 'http://api:3333' },
   },
 });

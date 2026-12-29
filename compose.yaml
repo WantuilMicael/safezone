@@ -2,16 +2,55 @@
 name: safezone
 
 services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: safezone
+      POSTGRES_PASSWORD: safezone
+      POSTGRES_DB: safezone
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U safezone -d safezone"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build:
+      context: ./backend
+      target: dev
+    init: true
+    environment:
+      DATABASE_URL: postgresql://safezone:safezone@db:5432/safezone
+      # File changes on Windows are only detected by polling
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/prisma:/app/prisma
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3333/api/health/ready"]
+      interval: 5s
+      timeout: 6s
+      retries: 20
+
   web:
     build:
-      context: .
+      context: ./frontend
       target: dev
     ports:
       - "3000:3000"
     environment:
-      # File changes on Windows are only detected by polling
       CHOKIDAR_USEPOLLING: "true"
     volumes:
-      - ./src:/app/src
-      - ./public:/app/public
-      - ./index.html:/app/index.html
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+      - ./frontend/index.html:/app/index.html
+    depends_on:
+      - api
+
+volumes:
+  db-data:
