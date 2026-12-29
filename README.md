@@ -12,6 +12,7 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
 - **React Router** para a navegação
 - **API do Google Maps** para o mapa
 - **Yarn** para gerenciar as dependências
+- **Docker** para desenvolvimento e produção, com **Nginx** na versão de produção
 
 ## Funcionalidades
 
@@ -25,8 +26,7 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
 
 ## Pré-requisitos
 
-- [Node.js](https://nodejs.org/) 18 ou superior
-- [Yarn](https://yarnpkg.com/) 1.x
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
 ## Como rodar
 
@@ -43,17 +43,19 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
    cp .env.example .env.local
    ```
 
-3. Instale as dependências e inicie o projeto:
+3. Inicie o projeto:
 
    ```bash
-   yarn install
-   yarn start
+   docker compose up --build
    ```
 
 4. Acesse <http://localhost:3000>.
 
+A versão de produção e outros detalhes estão em [docs/docker.md](docs/docker.md).
+
 ## Documentação
 
+- [Docker](docs/docker.md): desenvolvimento e produção em containers
 - [Fluxo de trabalho](docs/fluxo-de-trabalho.md): branches, commits e documentação
 - [Roadmap](docs/roadmap.md): etapas da reestruturação e problemas conhecidos
 - [Changelog](CHANGELOG.md): histórico de mudanças

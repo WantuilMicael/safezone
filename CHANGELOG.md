@@ -12,6 +12,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - `docs/fluxo-de-trabalho.md` com o fluxo de branches, commits e documentação.
 - `docs/roadmap.md` com as etapas da reestruturação.
 - Este changelog.
+- Ambiente Docker de desenvolvimento, com recarregamento automático, e de produção, com Nginx.
+- `docs/docker.md` com as instruções de uso do Docker.
 
 ### Alterado
 
@@ -19,6 +21,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Branch `developer` criada para homologação.
 - `.gitignore` passa a ignorar a pasta `layout/` e todos os arquivos `.env`, exceto o exemplo.
 - README atualizado com o estado atual do projeto e as instruções de configuração.
+
+### Corrigido
+
+- Logo não carregava em Linux: `public/Logo.png` renomeado para `public/logo.png`.
 
 ### Removido
 

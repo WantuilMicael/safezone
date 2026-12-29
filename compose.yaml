@@ -1,0 +1,21 @@
+# Development environment
+name: safezone
+
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      # File changes on Windows are only detected by polling
+      WATCHPACK_POLLING: "true"
+      # The browser is opened by the user, not by the container
+      BROWSER: none
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public

@@ -1,0 +1,7 @@
+# Send only what the image needs
+*
+!package.json
+!yarn.lock
+!public/
+!src/
+!docker/nginx.conf
