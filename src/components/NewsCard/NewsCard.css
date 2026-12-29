@@ -1,0 +1,31 @@
+.news-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.news-card-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.news-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.news-card-title {
+  margin-top: var(--space-sm);
+  text-wrap: balance;
+}
+
+.news-card-summary {
+  flex: 1;
+  margin-bottom: var(--space-sm);
+}

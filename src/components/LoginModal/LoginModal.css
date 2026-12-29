@@ -1,82 +1,51 @@
-.tabs {
+.modal:has(.login-tabs) {
+  max-width: 448px;
+}
+
+.login-tabs {
   display: flex;
-  justify-content: space-around;
-  margin-bottom: 40px;
-  margin-top: 40px;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg) 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.tab {
-  padding: 10px 20px;
-  cursor: pointer;
-  border: none;
-  background-color: hsla(0, 0%, 100%, 0);
-  font-size: 20px;
-  color: white;
-  border-bottom: 3px solid white;
+.login-tab {
+  padding-bottom: 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
 }
 
-.tab.active {
-  background-color: hsla(0, 0%, 100%, 0);
-  color: white;
-  border-bottom: 3px solid #8f1f1f;
-  font-size: 20px;
-  font-style: bold;
+.login-tab:hover {
+  color: var(--color-text);
 }
 
-.login-fields,
-.register-fields {
+.login-tab[aria-pressed='true'] {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.login-passwords {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.login-actions {
   display: flex;
-  flex-direction: column;
-  margin-bottom: 20px;
-  color: white;
-  text-align: left;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-xs);
 }
 
-.login-fields label,
-.register-fields label {
-  margin-bottom: 5px;
+.login-actions--end {
+  justify-content: flex-end;
 }
 
-.login-fields input,
-.register-fields input {
-  padding: 8px;
-  margin-bottom: 10px;
-  border: 1px solid hsl(0, 0%, 50%);
-  border-radius: 4px;
-  background-color: hsla(0, 0%, 100%, 0);
-  color: white;
+.login-forgot {
+  color: var(--color-primary);
 }
 
-.login-submit,
-.register-submit {
-  padding: 10px;
-  background-color: #8f1f1f;
-  color: white;
-  margin-top: 40px;
-  margin-bottom: 40px;
-  border: none;
-  cursor: pointer;
-  width: 120px;
-  border-radius: 10px;
-  align-self: center;
-  font-size: 20px;
-}
-
-.register-submit:hover {
-  background-color: white;
-  color: #103964;
-}
-
-.login-submit:hover {
-  background-color: white;
-  color: #103964;
-}
-
-.forgot-password-link {
-  color: white;
-  text-decoration: none;
-}
-
-.forgot-password-link:hover {
-  color: #8f1f1f;
+.login-forgot:hover {
+  text-decoration: underline;
 }

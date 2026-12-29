@@ -1,45 +1,62 @@
+import { MdArrowBack } from 'react-icons/md';
+import { Link } from 'react-router-dom';
+
+import { news } from '../../data/news';
+
 import './News.css';
 
 export default function News() {
   return (
-    <div className='noticias-page'>
-      {/* Conteúdo da página de notícias */}
-      <div className='noticias-content'>
-        <h1>Notícias</h1>
-        <div className='noticia-card'>
-          <img src='/noticias1.png' alt='Imagem notícia 1' />
-          <div className='noticia-card-content'>
-            <h2>Aprovada lei 4.986 contra arrastões</h2>
-            <p>
-              A Câmara dos Deputados aprovou ontem a lei 4.986 (26/04/2024), em
-              sessão extraordinária, a lei que versa sobre a tipificação de
-              crime de arrastão, ocorridos no Estado do Rio de Janeiro.
-            </p>
-          </div>
+    <>
+      <div className='news-header'>
+        <div>
+          <h1 className='headline-lg'>Notícias</h1>
+          <p className='news-subtitle body-lg text-muted'>
+            Publicações, legislação e balanços de segurança pública no Estado do
+            Rio de Janeiro.
+          </p>
         </div>
-        <div className='noticia-card'>
-          <img src='/noticias2.png' alt='Imagem notícia 2' />
-          <div className='noticia-card-content'>
-            <h2>A lei seca tem recordes de apreensões de veículos em 2023</h2>
-            <p>
-              A Lei 11.705, conhecida como Lei Seca, foi aprovada em 2008 com o
-              intuito de reduzir acidentes de trânsito gerados por motoristas
-              que estão sob efeito do álcool.
-            </p>
-          </div>
-        </div>
-        <div className='noticia-card'>
-          <img src='/noticias3.png' alt='Imagem notícia 3' />
-          <div className='noticia-card-content'>
-            <h2>Consultar veículos apreendidos e recuperados</h2>
-            <p>
-              Você pode consultar o local onde está guardado o veículo
-              apreendido ou recuperado sob a tutela da Polícia Civil. No site do
-              GOV.BR, existem todas as informações sobre o veículo.
-            </p>
-          </div>
-        </div>
+        <Link to='/' className='news-back button button--outline label-lg'>
+          <MdArrowBack size={16} aria-hidden />
+          Voltar ao mapa
+        </Link>
       </div>
-    </div>
+
+      <div className='news-list'>
+        {news.map((item) => (
+          <article key={item.id} className='news-article card'>
+            <div className='news-article-content'>
+              <div className='news-article-meta'>
+                <span
+                  className={`badge label-sm ${item.highlighted ? 'badge--secondary' : ''}`}
+                >
+                  {item.category}
+                </span>
+                <span className='mono-sm text-muted'>{item.date}</span>
+              </div>
+              <h2 className='news-article-title headline-md'>{item.title}</h2>
+              {item.paragraphs.map((paragraph) => (
+                <p key={paragraph} className='news-article-text text-muted'>
+                  {paragraph}
+                </p>
+              ))}
+              <Link
+                to='/'
+                className='news-article-button button button--secondary label-md'
+              >
+                Ver ocorrências relacionadas
+              </Link>
+            </div>
+            <img
+              src={item.image}
+              alt={item.imageAlt}
+              className='news-article-image'
+              width={800}
+              height={447}
+            />
+          </article>
+        ))}
+      </div>
+    </>
   );
 }

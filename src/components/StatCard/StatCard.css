@@ -1,0 +1,27 @@
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.stat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.stat-card-title {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.stat-card-description {
+  margin-top: 4px;
+}
+
+.stat-card-header svg {
+  flex-shrink: 0;
+}

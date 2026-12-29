@@ -2,7 +2,7 @@
 
 Aplicação web para registrar e visualizar manchas criminais em uma interface interativa e fácil de usar. O projeto foi criado como parte da iniciação científica da **Faculdade Candido Mendes**.
 
-![Tela inicial do SafeZone](public/safezone.png)
+![Tela inicial do SafeZone](docs/images/home.webp)
 
 > **Em reestruturação.** O projeto está sendo transformado em uma aplicação full stack. Acompanhe as etapas no [roadmap](docs/roadmap.md).
 
@@ -10,7 +10,7 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
 
 - **React 18** e **TypeScript**, com **Vite**
 - **React Router** para a navegação
-- **API do Google Maps** para o mapa
+- **Leaflet** com mapas do **OpenStreetMap**
 - **Yarn** para gerenciar as dependências
 - **Docker** para desenvolvimento e produção, com **Nginx** na versão de produção
 
@@ -18,11 +18,11 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
 
 | Funcionalidade | Situação |
 |---|---|
-| Mapa na página inicial | Disponível, requer chave do Google Maps |
+| Mapa na página inicial | Disponível, com ocorrências de exemplo |
 | Páginas Notícias, Quem Somos e Fale Conosco | Disponíveis, com conteúdo fixo |
-| Registro de ocorrências | Somente a tela |
-| Login e cadastro | Somente a tela |
-| Envio de mensagem pelo Fale Conosco | Somente a tela |
+| Registro de ocorrências | Somente a tela, com aviso de indisponível |
+| Login e cadastro | Somente a tela, com aviso de indisponível |
+| Envio de mensagem pelo Fale Conosco | Somente a tela, com aviso de indisponível |
 
 ## Pré-requisitos
 
@@ -37,19 +37,13 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
    cd safezone
    ```
 
-2. Crie o arquivo de configuração e preencha a chave do Google Maps:
-
-   ```bash
-   cp .env.example .env.local
-   ```
-
-3. Inicie o projeto:
+2. Inicie o projeto:
 
    ```bash
    docker compose up --build
    ```
 
-4. Acesse <http://localhost:3000>.
+3. Acesse <http://localhost:3000>.
 
 A versão de produção e outros detalhes estão em [docs/docker.md](docs/docker.md).
 

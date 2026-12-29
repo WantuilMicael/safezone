@@ -1,0 +1,44 @@
+:root {
+  /* Colors */
+  --color-primary: #103964;
+  --color-primary-hover: #03315c;
+  --color-primary-container: #d4e3ff;
+  --color-on-primary-container: #001c39;
+  --color-secondary: #9f1f1f;
+  --color-secondary-hover: #8e1115;
+  --color-secondary-container: #ffedeb;
+  --color-on-secondary-container: #410003;
+  --color-charcoal: #252525;
+  --color-charcoal-muted: #c8c6c5;
+  --color-background: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #edf0fa;
+  --color-text: #181c23;
+  --color-text-muted: #43474f;
+  --color-outline: #737780;
+  --color-border: #dfe2ec;
+  --color-white: #ffffff;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Shape */
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
+  --shadow-lg:
+    0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+
+  /* Fonts */
+  --font-headline: 'Mulish', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-mono: 'Spline Sans Mono', monospace;
+
+  --transition: 150ms ease-out;
+}

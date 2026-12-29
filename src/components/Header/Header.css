@@ -1,70 +1,142 @@
-.navbar {
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-content {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 10px 20px;
-  background-color: white;
-  height: 80px; /* Ajuste a altura conforme necessário */
-  width: 100%; /* Faz a barra ocupar toda a largura da página */
-  box-sizing: border-box; /* Garante que padding não ultrapasse a largura definida */
-  position: fixed; /* Fixa a barra no topo da página */
-  z-index: 100;
-  top: 0; /* Mantém a barra no topo */
+  gap: var(--space-xl);
+  max-width: 1280px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  border-radius: var(--radius);
+}
+
+.header-name,
+.header-tagline {
+  display: block;
+  white-space: nowrap;
+}
+
+.header-name {
+  color: var(--color-primary);
+  font-family: var(--font-headline);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.header-tagline {
+  color: var(--color-text-muted);
+}
+
+.header-nav {
+  display: none;
+}
+
+.header-nav--open {
+  position: absolute;
+  top: 100%;
   left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
 }
 
-.navbar-left {
+.header-link {
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  transition: background-color var(--transition);
+}
+
+.header-link:hover {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+.header-link.active {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.header-actions {
   display: flex;
   align-items: center;
+  gap: var(--space-md);
+  margin-left: auto;
 }
 
-.navbar-logo {
-  height: 60px; /* A logo agora tem a mesma altura da navbar */
-  object-fit: contain; /* Ajusta a imagem para se adaptar à altura */
-  margin-right: 20px; /* Pequeno espaçamento entre a logo e os links */
+.header-counter {
+  display: none;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 6px 14px;
+  border: 1px solid rgb(159 31 31 / 20%);
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  white-space: nowrap;
 }
 
-.nav-links {
-  list-style: none;
-  display: flex;
-  gap: 10px; /* Espaçamento entre os links */
-  margin: 0; /* Remove margens padrão */
-  padding: 0; /* Remove padding padrão */
+.header-counter-value {
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary);
+  color: var(--color-white);
 }
 
-.nav-links li {
-  display: inline;
+.header-menu-button {
+  padding: 6px;
+  border-radius: var(--radius);
+  color: var(--color-primary);
 }
 
-.nav-links a {
-  color: #103964;
-  text-decoration: none;
-  font-size: 20px;
-  padding: 8px 12px; /* Adiciona padding para dar espaço dentro do link */
-  border-radius: 10px; /* Adiciona o border-radius de 10px */
-  transition: background-color 0.3s ease; /* Transição suave para o hover */
+@media (max-width: 479px) {
+  .header-content {
+    padding: 0 var(--space-md);
+  }
+
+  .header-actions {
+    gap: var(--space-xs);
+  }
+
+  .header-actions .button {
+    padding: 8px 12px;
+  }
 }
 
-.nav-links a:hover {
-  text-decoration: none;
-  background-color: #8f1f1f; /* Cor de fundo ao passar o mouse */
-  color: white;
+@media (min-width: 768px) {
+  .header-nav {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  .header-menu-button {
+    display: none;
+  }
 }
 
-.login-button {
-  background-color: #103964;
-  color: white;
-  border: none;
-  padding: 6px 10px;
-  font-size: 16px;
-  cursor: pointer;
-  border-radius: 10px;
-}
-
-.login-button:hover {
-  background-color: #8f1f1f;
-}
-
-.user-icon {
-  margin-right: 8px; /* Espaçamento entre o ícone e o texto */
+/* The counter only appears when it fits beside the navigation */
+@media (min-width: 640px) and (max-width: 767px), (min-width: 1024px) {
+  .header-counter {
+    display: flex;
+  }
 }
