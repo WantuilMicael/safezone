@@ -13,7 +13,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 5 | `feat/api-base` | API e banco de dados | Concluída |
 | 6 | `feat/auth` | Cadastro e login | Concluída |
 | 6 | `feat/occurrences` | Registro de ocorrências, mapa e indicadores | Concluída |
-| 6 | `feat/news` | Notícias vindas da API | Pendente |
+| 6 | `feat/news` | Notícias vindas da API | Em homologação |
 | 6 | `feat/contact` | Envio do Fale Conosco | Pendente |
 | 7 | `test/ci-quality` | Testes integrados e CI | Pendente |
 
@@ -21,6 +21,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 
 - Recuperação de senha e Fale Conosco ainda não enviam dados. As telas avisam o usuário.
 - Os registros de ocorrência são publicados sem moderação. O bairro e o município são texto livre e aparecem no mapa.
+- Os textos e as imagens das notícias iniciais vieram do layout e não foram verificados. Devem ser conferidos antes da publicação.
 - Endereços inexistentes mostram uma página sem conteúdo.
 
 ## Decisões tomadas
@@ -29,4 +30,5 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 - Tom de vermelho: `#9F1F1F`, usado nas telas do layout.
 - API com Fastify, acesso ao banco com Prisma, e código separado em `frontend/` e `backend/`.
 - O local da ocorrência é marcado em um mapa no formulário, campo que não existe no layout. O público vê somente uma posição aproximada.
+- Notícias publicadas por comando, pois o layout não tem área administrativa.
 - Área de alta incidência: 3 ou mais registros na mesma área.

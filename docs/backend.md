@@ -1,7 +1,7 @@
 # Backend
 
-API em Node.js com TypeScript, Fastify e Prisma, com banco PostgreSQL 18. Notícias e
-Fale Conosco ainda não usam a API; isso acontece nas próximas partes da etapa 6.
+API em Node.js com TypeScript, Fastify e Prisma, com banco PostgreSQL 18. Somente o
+Fale Conosco ainda não usa a API; isso acontece na próxima parte da etapa 6.
 
 ```text
 backend/
@@ -12,9 +12,11 @@ backend/
     server.ts           Inicia e encerra o servidor
     app.ts              Monta a aplicação: plugins e rotas
     config/env.ts       Lê e valida as variáveis de ambiente
-    plugins/            Conexão com o banco e tratamento de erros
+    database.ts         Cria a conexão com o banco
+    plugins/            Acesso ao banco nas rotas e tratamento de erros
     routes/             Rotas da API
-    services/           Regras de senha, sessão e ocorrências
+    services/           Regras de senha, sessão, ocorrências e notícias
+    scripts/            Comandos executados no terminal
     generated/          Cliente do Prisma, gerado automaticamente e não versionado
 ```
 
@@ -31,6 +33,7 @@ backend/
 | GET | `/api/occurrences` | `200` com as 500 ocorrências mais recentes, só com dados públicos |
 | POST | `/api/occurrences` | `201` com os dados públicos da ocorrência registrada |
 | GET | `/api/statistics` | `200` com o ano atual e o total de ocorrências do ano |
+| GET | `/api/news` | `200` com as notícias mais recentes. Aceita `?limit=`, de 1 a 50 |
 
 O navegador acessa a API pelo mesmo endereço do site, no caminho `/api`. O Vite, em desenvolvimento,
 e o Nginx, em produção, repassam as chamadas. A API e o banco não ficam expostos fora do Docker.
@@ -99,6 +102,59 @@ Ainda não há recuperação de senha nem confirmação de e-mail, pois dependem
 - A API aceita somente pontos dentro do retângulo que envolve o estado do Rio de Janeiro.
 - Cada endereço IP pode registrar 5 ocorrências por minuto.
 - Não há moderação: o registro aparece no mapa assim que é enviado.
+
+## Notícias
+
+O site mostra as notícias da mais recente para a mais antiga, e a primeira ganha destaque. A página inicial mostra
+as 3 mais recentes. Não há tela para publicar: isso é feito por comando, com um arquivo JSON.
+
+### Publicar ou corrigir
+
+1. Coloque a imagem em `frontend/public/images/`, de preferência em WebP, na proporção 16:9.
+2. Crie o arquivo `noticia.json`, salvo em UTF-8:
+
+   ```json
+   {
+     "slug": "titulo-curto-da-noticia",
+     "category": "Legislação",
+     "title": "Título da notícia",
+     "summary": "Resumo exibido na página inicial.",
+     "content": "Primeiro parágrafo.\n\nSegundo parágrafo.",
+     "imageUrl": "/images/arquivo.webp",
+     "imageAlt": "Descrição da imagem para quem não a vê",
+     "publishedAt": "2026-01-31"
+   }
+   ```
+
+   Todos os campos são obrigatórios. Use `\n\n` para separar parágrafos.
+   O `slug` identifica a notícia: publicar de novo com o mesmo `slug` substitui a anterior.
+
+3. Publique no ambiente de desenvolvimento:
+
+   ```bash
+   docker compose cp noticia.json api:/tmp/noticia.json
+   docker compose exec api yarn news publish /tmp/noticia.json
+   ```
+
+   Em produção:
+
+   ```bash
+   docker compose -f compose.prod.yaml cp noticia.json api:/tmp/noticia.json
+   docker compose -f compose.prod.yaml exec api node dist/scripts/news.js publish /tmp/noticia.json
+   ```
+
+Em produção, uma imagem nova só aparece depois de reconstruir o site com `--build`.
+
+### Remover
+
+```bash
+docker compose exec api yarn news remove titulo-curto-da-noticia
+```
+
+Em produção, use `node dist/scripts/news.js remove` no lugar de `yarn news remove`. A remoção é definitiva.
+
+As três notícias iniciais são incluídas pela migração `add_initial_news`, uma única vez. Se forem alteradas ou
+removidas, não voltam.
 
 ## Variáveis de ambiente
 

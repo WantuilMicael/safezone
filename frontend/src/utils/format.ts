@@ -39,3 +39,8 @@ export function formatTimeAgo(isoDate: string): string {
 
   return `Em ${dateFormat.format(date)}`;
 }
+
+/** Formats a date without time, such as "2026-01-31", without time zones. */
+export function formatDate(isoDate: string): string {
+  return isoDate.split('-').reverse().join('/');
+}
