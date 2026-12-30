@@ -152,3 +152,19 @@ it('rejects an invalid id', async () => {
   await setModerator(app.prisma, EMAIL, true);
   expect((await decide('abc', APPROVAL)).statusCode).toBe(400);
 });
+
+it('limits the requests that are refused too', async () => {
+  const statusCodes: number[] = [];
+
+  for (let i = 0; i < 301; i++) {
+    const response = await send(app, {
+      url: LIST_URL,
+      cookies: { safezone_session: 'invalid' },
+      remoteAddress: '198.51.100.2',
+    });
+    statusCodes.push(response.statusCode);
+  }
+
+  expect(statusCodes.filter((code) => code === 401)).toHaveLength(300);
+  expect(statusCodes.at(-1)).toBe(429);
+});
