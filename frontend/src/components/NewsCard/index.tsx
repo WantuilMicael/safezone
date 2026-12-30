@@ -1,19 +1,20 @@
 import { MdArrowForward } from 'react-icons/md';
 import { Link } from 'react-router-dom';
 
-import type { NewsItem } from '../../data/news';
+import type { NewsItem } from '../../services/news';
 
 import './NewsCard.css';
 
 interface NewsCardProps {
   item: NewsItem;
+  highlighted: boolean;
 }
 
-export default function NewsCard({ item }: NewsCardProps) {
+export default function NewsCard({ item, highlighted }: NewsCardProps) {
   return (
     <article className='news-card card'>
       <img
-        src={item.image}
+        src={item.imageUrl}
         alt={item.imageAlt}
         className='news-card-image'
         width={800}
@@ -23,7 +24,7 @@ export default function NewsCard({ item }: NewsCardProps) {
       <div className='news-card-content'>
         <header>
           <span
-            className={`badge label-sm ${item.highlighted ? 'badge--secondary' : ''}`}
+            className={`badge label-sm ${highlighted ? 'badge--secondary' : ''}`}
           >
             {item.category}
           </span>

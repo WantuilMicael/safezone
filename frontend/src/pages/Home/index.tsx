@@ -14,16 +14,18 @@ import NewsCard from '../../components/NewsCard';
 import OccurrenceMap from '../../components/OccurrenceMap';
 import OccurrenceModal from '../../components/OccurrenceModal';
 import StatCard from '../../components/StatCard';
-import { news } from '../../data/news';
 import { STATE_POPULATION } from '../../data/statistics';
+import { useNews } from '../../hooks/useNews';
 import { formatNumber, formatPercent } from '../../utils/format';
 
 import './Home.css';
 
 const NO_VALUE = '—';
+const NEWS_LIMIT = 3;
 
 export default function Home() {
   const { statistics } = useOccurrences();
+  const { news, message: newsMessage } = useNews(NEWS_LIMIT);
   const [isOccurrenceOpen, setIsOccurrenceOpen] = useState(false);
 
   return (
@@ -109,9 +111,14 @@ export default function Home() {
             <MdArrowForward size={16} aria-hidden />
           </Link>
         </div>
+        {newsMessage && (
+          <p className='text-muted' role='status'>
+            {newsMessage}
+          </p>
+        )}
         <div className='card-grid'>
-          {news.map((item) => (
-            <NewsCard key={item.id} item={item} />
+          {news.map((item, index) => (
+            <NewsCard key={item.slug} item={item} highlighted={index === 0} />
           ))}
         </div>
       </section>

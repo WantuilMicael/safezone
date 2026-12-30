@@ -1,11 +1,14 @@
 import { MdArrowBack } from 'react-icons/md';
 import { Link } from 'react-router-dom';
 
-import { news } from '../../data/news';
+import { useNews } from '../../hooks/useNews';
+import { formatDate } from '../../utils/format';
 
 import './News.css';
 
 export default function News() {
+  const { news, message } = useNews();
+
   return (
     <>
       <div className='news-header'>
@@ -22,20 +25,28 @@ export default function News() {
         </Link>
       </div>
 
+      {message && (
+        <p className='text-muted' role='status'>
+          {message}
+        </p>
+      )}
+
       <div className='news-list'>
-        {news.map((item) => (
-          <article key={item.id} className='news-article card'>
+        {news.map((item, index) => (
+          <article key={item.slug} className='news-article card'>
             <div className='news-article-content'>
               <div className='news-article-meta'>
                 <span
-                  className={`badge label-sm ${item.highlighted ? 'badge--secondary' : ''}`}
+                  className={`badge label-sm ${index === 0 ? 'badge--secondary' : ''}`}
                 >
                   {item.category}
                 </span>
-                <span className='mono-sm text-muted'>{item.date}</span>
+                <span className='mono-sm text-muted'>
+                  {formatDate(item.publishedAt)}
+                </span>
               </div>
               <h2 className='news-article-title headline-md'>{item.title}</h2>
-              {item.paragraphs.map((paragraph) => (
+              {item.content.split(/\n{2,}/).map((paragraph) => (
                 <p key={paragraph} className='news-article-text text-muted'>
                   {paragraph}
                 </p>
@@ -48,7 +59,7 @@ export default function News() {
               </Link>
             </div>
             <img
-              src={item.image}
+              src={item.imageUrl}
               alt={item.imageAlt}
               className='news-article-image'
               width={800}
