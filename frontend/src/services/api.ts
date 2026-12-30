@@ -12,7 +12,7 @@ export function getErrorMessage(error: unknown): string {
 
 export async function request<T>(
   path: string,
-  options: { method?: 'GET' | 'POST'; body?: unknown } = {}
+  options: { method?: 'GET' | 'POST' | 'PATCH'; body?: unknown } = {}
 ): Promise<T> {
   const { method = 'GET', body } = options;
   let response: Response;

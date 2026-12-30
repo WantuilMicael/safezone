@@ -14,6 +14,8 @@ model User {
   name         String    @db.VarChar(120)
   email        String    @unique @db.VarChar(254)
   passwordHash String    @map("password_hash")
+  /// Changed only by command, never by the site
+  isModerator  Boolean   @default(false) @map("is_moderator")
   createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
   sessions     Session[]

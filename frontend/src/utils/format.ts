@@ -9,10 +9,17 @@ const percentFormat = new Intl.NumberFormat('pt-BR', {
   maximumFractionDigits: 4,
 });
 const dateFormat = new Intl.DateTimeFormat('pt-BR');
+const dateTimeFormat = new Intl.DateTimeFormat('pt-BR', {
+  dateStyle: 'short',
+  timeStyle: 'short',
+});
 
 export const formatNumber = (value: number) => numberFormat.format(value);
 
 export const formatPercent = (value: number) => percentFormat.format(value);
+
+export const formatDateTime = (isoDate: string) =>
+  dateTimeFormat.format(new Date(isoDate));
 
 /** Formats a past date in relation to now, such as "Há 18 min". */
 export function formatTimeAgo(isoDate: string): string {

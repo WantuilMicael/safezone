@@ -8,6 +8,7 @@ export interface OccurrencesContextValue {
   /** Null until the first response from the API. */
   statistics: Statistics | null;
   hasError: boolean;
+  refresh: () => Promise<void>;
 }
 
 export const OccurrencesContext = createContext<OccurrencesContextValue | null>(

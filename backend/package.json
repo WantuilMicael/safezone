@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "contact": "tsx src/scripts/contact.ts",
+    "moderators": "tsx src/scripts/moderators.ts",
     "news": "tsx src/scripts/news.ts",
     "occurrences": "tsx src/scripts/occurrences.ts",
     "db:generate": "prisma generate",

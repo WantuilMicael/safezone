@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build
-        run: docker compose -f compose.test.yaml build web api migrate e2e
+        run: docker compose -f compose.test.yaml build web api migrate moderator e2e
       - name: Tests
         run: docker compose -f compose.test.yaml run --rm e2e
       - name: Server logs

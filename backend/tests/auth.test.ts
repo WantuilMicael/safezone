@@ -36,7 +36,7 @@ describe('register', () => {
 
     expect(response.statusCode).toBe(201);
     expect(response.json()).toEqual({
-      user: { name: ACCOUNT.name, email: ACCOUNT.email },
+      user: { name: ACCOUNT.name, email: ACCOUNT.email, isModerator: false },
     });
     expect(response.cookies[0]).toMatchObject({
       httpOnly: true,
