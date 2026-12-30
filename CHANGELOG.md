@@ -56,7 +56,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Logs de acesso deixam de registrar o IP dos visitantes.
 - Mapa e indicadores usam os registros do banco. As ocorrências de exemplo foram removidas.
 - Notícias passam a vir do banco, e a mais recente ganha destaque.
-- Título do mapa e textos do formulário deixam de prometer publicação em tempo real.
+- Título do mapa, formulário, Motivação, Quem Somos e rodapé deixam de prometer publicação em tempo real.
 
 ### Corrigido
 
