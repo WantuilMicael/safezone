@@ -4,6 +4,7 @@ import MainLayout from '../layouts/MainLayout';
 import About from '../pages/About';
 import Contact from '../pages/Contact';
 import Home from '../pages/Home';
+import Moderation from '../pages/Moderation';
 import News from '../pages/News';
 
 export default function AppRoutes() {
@@ -14,6 +15,7 @@ export default function AppRoutes() {
         <Route path='/noticias' element={<News />} />
         <Route path='/quemsomos' element={<About />} />
         <Route path='/faleconosco' element={<Contact />} />
+        <Route path='/moderacao' element={<Moderation />} />
       </Route>
     </Routes>
   );

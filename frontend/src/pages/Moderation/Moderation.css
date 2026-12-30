@@ -1,0 +1,73 @@
+.moderation-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.moderation-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.moderation-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.moderation-tab {
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  transition: background-color var(--transition);
+}
+
+.moderation-tab:hover {
+  background-color: var(--color-surface-muted);
+}
+
+.moderation-tab[aria-pressed='true'] {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.moderation-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.moderation-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+}
+
+.moderation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Visitors write these texts, which can have very long words */
+.moderation-text {
+  overflow-wrap: anywhere;
+}
+
+.moderation-description {
+  max-width: 65ch;
+  white-space: pre-line;
+}
+
+.moderation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
