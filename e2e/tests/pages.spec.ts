@@ -28,6 +28,32 @@ test('shows the emergency contacts even without the API', async ({ page }) => {
   ).toHaveAttribute('href', 'https://delegaciaonline.pcivil.rj.gov.br/');
 });
 
+test('sends the security headers with the pages', async ({ request }) => {
+  const page = await request.get('/noticias');
+  const script = (await page.text()).match(/\/assets\/[^"]+\.js/)?.[0] ?? '';
+
+  for (const response of [page, await request.get(script)]) {
+    expect(response.ok()).toBe(true);
+    const headers = response.headers();
+    expect(headers['content-security-policy']).toContain("default-src 'self'");
+    expect(headers['x-frame-options']).toBe('DENY');
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    // OpenStreetMap refuses requests that do not identify the site
+    expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+  }
+});
+
+test('shows a message when the page does not exist', async ({ page }) => {
+  await page.route('**/api/**', (route) => route.abort());
+  await page.goto('/endereco-inexistente');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Página não encontrada' })
+  ).toBeVisible();
+
+  await page.getByRole('link', { name: 'Voltar ao início' }).click();
+  await expect(page).toHaveURL('/');
+});
+
 test('sends a contact message', async ({ page }) => {
   await page.goto('/faleconosco');
   await page.getByLabel('Nome').fill('Ana Teste');

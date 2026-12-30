@@ -5,6 +5,7 @@ import Fastify from 'fastify';
 
 import { env } from './config/env.js';
 import errorHandlerPlugin from './plugins/error-handler.js';
+import nullCharactersPlugin from './plugins/null-characters.js';
 import prismaPlugin from './plugins/prisma.js';
 import authRoutes from './routes/auth.js';
 import contactRoutes from './routes/contact.js';
@@ -27,6 +28,7 @@ export async function buildApp() {
   });
 
   await app.register(errorHandlerPlugin);
+  await app.register(nullCharactersPlugin);
   await app.register(helmet);
   await app.register(cookie);
   await app.register(rateLimit, { max: 100, timeWindow: '1 minute' });

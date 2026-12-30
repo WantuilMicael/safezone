@@ -9,3 +9,4 @@
 !public/
 !src/
 !nginx.conf
+!security-headers.conf
