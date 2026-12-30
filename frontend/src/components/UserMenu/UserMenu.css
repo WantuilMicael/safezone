@@ -1,0 +1,80 @@
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.user-menu-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background-color: var(--color-surface-muted);
+  color: var(--color-primary);
+}
+
+.user-menu-name span {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-menu-name svg {
+  flex-shrink: 0;
+}
+
+.user-menu-logout {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-secondary);
+}
+
+.user-menu-logout:hover {
+  background-color: var(--color-secondary-container);
+}
+
+.user-menu-error {
+  position: absolute;
+  top: calc(100% + var(--space-sm));
+  right: 0;
+  width: max-content;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  box-shadow: var(--shadow-lg);
+}
+
+@media (max-width: 479px) {
+  .user-menu {
+    gap: var(--space-xs);
+  }
+
+  .user-menu-name {
+    padding: 8px;
+  }
+
+  .user-menu-name span {
+    max-width: 64px;
+  }
+}
+
+/* Only the icon fits here. The name stays available to screen readers */
+@media (max-width: 359px), (min-width: 768px) and (max-width: 899px) {
+  .user-menu-name span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}

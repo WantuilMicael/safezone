@@ -1,3 +1,4 @@
+import cookie from '@fastify/cookie';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import Fastify from 'fastify';
@@ -5,6 +6,7 @@ import Fastify from 'fastify';
 import { env } from './config/env.js';
 import errorHandlerPlugin from './plugins/error-handler.js';
 import prismaPlugin from './plugins/prisma.js';
+import authRoutes from './routes/auth.js';
 import healthRoutes from './routes/health.js';
 
 export async function buildApp() {
@@ -22,10 +24,12 @@ export async function buildApp() {
 
   await app.register(errorHandlerPlugin);
   await app.register(helmet);
+  await app.register(cookie);
   await app.register(rateLimit, { max: 100, timeWindow: '1 minute' });
   await app.register(prismaPlugin);
 
   await app.register(healthRoutes, { prefix: '/api' });
+  await app.register(authRoutes, { prefix: '/api/auth' });
 
   return app;
 }

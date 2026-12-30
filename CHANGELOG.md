@@ -23,6 +23,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Banco de dados com as tabelas de usuários, ocorrências, notícias e mensagens de contato.
 - Limite de requisições e cabeçalhos de segurança na API.
 - `docs/backend.md` com a estrutura da API e do banco, e `.env.example` com a senha do banco de produção.
+- Cadastro, login e saída da conta, com sessão em cookie protegido e senha com hash Argon2id.
+- Nome do usuário e botão de sair no cabeçalho.
 
 ### Alterado
 

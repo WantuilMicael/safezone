@@ -19,6 +19,8 @@ src/
   layouts/MainLayout/   Cabeçalho e rodapé comuns a todas as páginas
   pages/                Uma pasta por página: Home, News, About, Contact
   components/           Componentes usados pelas páginas e layouts
+  contexts/             Dados compartilhados entre telas, como o usuário logado
+  services/             Chamadas à API
   data/                Conteúdo fixo, até as telas usarem a API
   styles/              Estilos compartilhados
 ```
@@ -32,6 +34,7 @@ src/
 - Estilos usados em vários lugares, como botões, cartões e campos, ficam em `styles/ui.css`. Textos usam as classes de `styles/typography.css`.
 - Ícones vêm da biblioteca `react-icons`, conjunto Material Design.
 - Janelas sobrepostas usam o componente `Modal`.
+- As telas chamam a API pelas funções de `services/`, nunca com `fetch` direto.
 - Imagens de `public/` são referenciadas a partir da raiz: `/logo.png`.
 - Nomes de arquivos diferenciam maiúsculas de minúsculas, pois o projeto roda em Linux no Docker.
 
