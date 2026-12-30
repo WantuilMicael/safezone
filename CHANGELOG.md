@@ -35,6 +35,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Página de moderação, restrita a moderadores, e comando para dar e retirar essa permissão.
 - Contatos de emergência das forças policiais do Rio de Janeiro na página inicial.
 - Botão para mostrar e ocultar a senha nos campos de login e cadastro.
+- Página para endereços inexistentes, que antes apareciam sem conteúdo.
 
 ### Alterado
 
@@ -66,6 +67,14 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Indicador "Eventos por habitantes" mostrava 1,4%. O valor agora é calculado: 0,01%.
 - Janelas podem ser fechadas com Esc e prendem o foco do teclado.
 - Campos de formulário associados aos seus rótulos.
+- Textos com o caractere nulo causavam erro 500 na API. Agora são recusados como dados inválidos.
+
+### Segurança
+
+- React Router atualizado da versão 6.26.1 para a 7.18.8, que corrige falhas conhecidas.
+- O log de erros do Nginx registrava o IP de alguns visitantes. Agora registra somente erros críticos.
+- Páginas enviadas com cabeçalhos de segurança, como `Content-Security-Policy`.
+- O limite de requisições passa a valer também para acessos recusados na moderação e para `/api/health/ready`.
 
 ### Removido
 

@@ -47,12 +47,46 @@ describe('errors', () => {
     expect(response.body).not.toContain('internal detail');
   });
 
+  it('refuses the null character, which the database does not store', async () => {
+    const contact = { name: 'Ana', email: 'ana@example.com', message: 'Oi' };
+    const requests = [
+      { url: '/api/contact', payload: { ...contact, message: 'a\0b' } },
+      {
+        url: '/api/auth/register',
+        payload: {
+          name: 'A\0',
+          email: 'ana@example.com',
+          password: '12345678',
+        },
+      },
+      {
+        url: '/api/occurrences',
+        payload: {
+          type: 'THEFT',
+          description: 'a\0b',
+          address: 'Rua A',
+          neighborhood: 'Centro',
+          city: 'São Gonçalo',
+          state: 'Rio de Janeiro',
+          latitude: -22.8,
+          longitude: -43,
+        },
+      },
+    ];
+
+    for (const request of requests) {
+      const response = await send(app, { method: 'POST', ...request });
+      expect(response.statusCode, request.url).toBe(400);
+    }
+  });
+
   it('limits the requests of each IP address', async () => {
     const statusCodes: number[] = [];
 
     for (let i = 0; i < 101; i++) {
       const response = await send(app, {
-        url: '/api/auth/me',
+        // The readiness check uses the database, so it is limited too
+        url: i % 2 ? '/api/auth/me' : '/api/health/ready',
         remoteAddress: '198.51.100.1',
       });
       statusCodes.push(response.statusCode);

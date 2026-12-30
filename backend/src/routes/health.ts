@@ -7,18 +7,19 @@ const statusSchema = {
 } as const;
 
 export default async function healthRoutes(app: FastifyInstance) {
-  // Health checks run all the time, so they do not count towards the limit
-  const config = { rateLimit: false as const };
-
   app.get(
     '/health',
-    { config, schema: { response: { 200: statusSchema } } },
+    {
+      config: { rateLimit: false },
+      schema: { response: { 200: statusSchema } },
+    },
     async () => ({ status: 'ok' })
   );
 
+  // Uses the database, so it counts towards the limit like the other routes
   app.get(
     '/health/ready',
-    { config, schema: { response: { 200: statusSchema, 503: statusSchema } } },
+    { schema: { response: { 200: statusSchema, 503: statusSchema } } },
     async (request, reply) => {
       try {
         await app.prisma.$queryRaw`SELECT 1`;

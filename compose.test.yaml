@@ -50,9 +50,12 @@ services:
         condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3333/api/health/ready"]
-      interval: 1s
+      # Rare after the start: it shares the request limit with the browser tests
+      start_period: 30s
+      start_interval: 1s
+      interval: 30s
       timeout: 6s
-      retries: 30
+      retries: 3
 
   web:
     build:

@@ -66,8 +66,10 @@ export default async function moderationRoutes(app: FastifyInstance) {
   const config = { rateLimit: { max: 300, timeWindow: '1 minute' } };
 
   // Applies to every route in this file. The permission is read from the
-  // database each time, so removing it takes effect immediately
-  app.addHook('onRequest', async (request, reply) => {
+  // database each time, so removing it takes effect immediately. It runs after
+  // the rate limit, which acts in "onRequest", so that it also counts the
+  // requests refused here
+  app.addHook('preParsing', async (request, reply) => {
     const token = request.cookies[SESSION_COOKIE];
     const user = token ? await findSessionUser(app.prisma, token) : null;
 
