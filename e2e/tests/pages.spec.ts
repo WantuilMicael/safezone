@@ -14,6 +14,20 @@ test('shows the latest news on the home page and all on the news page', async ({
   await expect(page.locator('.news-article').first()).toBeVisible();
 });
 
+test('shows the emergency contacts even without the API', async ({ page }) => {
+  await page.route('**/api/**', (route) => route.abort());
+  await page.goto('/');
+  const section = page.getByRole('region', { name: 'Contatos de Emergência' });
+
+  await expect(section.getByRole('listitem')).toHaveCount(5);
+  await expect(
+    section.getByRole('link', { name: 'Ligar para Polícia Militar: 190' })
+  ).toHaveAttribute('href', 'tel:190');
+  await expect(
+    section.getByRole('link', { name: 'Delegacia Online' })
+  ).toHaveAttribute('href', 'https://delegaciaonline.pcivil.rj.gov.br/');
+});
+
 test('sends a contact message', async ({ page }) => {
   await page.goto('/faleconosco');
   await page.getByLabel('Nome').fill('Ana Teste');

@@ -18,6 +18,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 7 | `test/ci-quality` | Testes integrados e CI | Concluída |
 | 8 | `feat/occurrence-moderation` | Aprovação das ocorrências antes da publicação, por comando | Concluída |
 | 8 | `feat/moderation-page` | Tela restrita para moderadores | Concluída |
+| 9 | `feat/emergency-contacts` | Contatos das forças policiais na página inicial | Em homologação |
 
 ## Problemas conhecidos
 
@@ -37,4 +38,10 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 - Mensagens do Fale Conosco guardadas no banco e lidas por comando.
 - Ocorrências publicadas somente depois da aprovação de um moderador. Por isso, o mapa deixou de ser apresentado como "em tempo real".
 - A tela de moderação não existe no layout e segue as cores, fontes e componentes dele. A permissão de moderador é dada por comando.
+- Contatos de emergência na página inicial, seção que não existe no layout. Conferidos em 30/12/2026:
+  - 197 e Delegacia Online: [site da Polícia Civil](https://www.policiacivil.rj.gov.br/), que também indica o endereço do site da Polícia Militar.
+  - 191: [perguntas frequentes da PRF](https://www.gov.br/prf/pt-br/acesso-a-informacao/perguntas-frequentes-1).
+  - (21) 2203-4000: [Superintendência da Polícia Federal no Rio](https://www.gov.br/pf/pt-br/acesso-a-informacao/institucional/quem-e-quem/superintendencias-e-delegacias/rio-de-janeiro/superintendencia-regional-no-rio-de-janeiro). O 194 não foi usado porque não consta nas páginas consultadas da Polícia Federal.
+  - (21) 2253-1177 e 0300 253 1177: [Disque Denúncia](https://disquedenuncia.org.br/).
+  - 190: [lista de telefones do Tribunal de Justiça do Rio](https://www.tjrj.jus.br/web/portal-da-infancia-e-juventude/idoso/telefones-importantes).
 - Área de alta incidência: 3 ou mais registros na mesma área.

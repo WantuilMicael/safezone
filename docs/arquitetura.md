@@ -23,7 +23,7 @@ src/
   contexts/             Dados compartilhados entre telas, como o usuário logado e as ocorrências
   hooks/                Busca de dados usada por mais de uma página
   services/             Chamadas à API
-  data/                Valores fixos, como a população do estado
+  data/                Valores fixos, como a população do estado e os contatos de emergência
   styles/              Estilos compartilhados
   utils/                Funções de formatação
 ```
@@ -64,6 +64,7 @@ Os mapas usam Leaflet, pelo componente `MapTiles`, com imagens do servidor públ
 | Arquivo | Conteúdo |
 |---|---|
 | `data/statistics.ts` | População do estado, usada no cálculo do percentual |
+| `data/emergency-contacts.ts` | Telefones e links das forças policiais, mostrados na página inicial. Confirme em fonte oficial antes de mudar |
 
 ## Tamanhos de tela
 

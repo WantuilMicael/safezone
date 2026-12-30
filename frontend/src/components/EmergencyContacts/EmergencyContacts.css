@@ -1,0 +1,40 @@
+.emergency-contacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.emergency-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.emergency-contact-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: var(--radius);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.emergency-contact-phone:hover,
+.emergency-contact-link:hover {
+  text-decoration: underline;
+}
+
+/* Keeps the links aligned at the bottom of the cards */
+.emergency-contact-description {
+  flex: 1;
+}
+
+.emergency-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-primary);
+}

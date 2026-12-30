@@ -10,6 +10,7 @@ import {
 import { Link } from 'react-router-dom';
 
 import { useOccurrences } from '../../contexts/occurrences-context';
+import EmergencyContacts from '../../components/EmergencyContacts';
 import NewsCard from '../../components/NewsCard';
 import OccurrenceMap from '../../components/OccurrenceMap';
 import OccurrenceModal from '../../components/OccurrenceModal';
@@ -93,6 +94,19 @@ export default function Home() {
             color='secondary'
           />
         </div>
+      </section>
+
+      <section className='home-section' aria-labelledby='emergency-heading'>
+        <div>
+          <h2 id='emergency-heading' className='headline-md'>
+            Contatos de Emergência
+          </h2>
+          <p className='text-muted'>
+            Em perigo, ligue 190. O registro no Safe Zone não aciona a polícia
+            nem substitui o boletim de ocorrência.
+          </p>
+        </div>
+        <EmergencyContacts />
       </section>
 
       <section className='home-section' aria-labelledby='news-heading'>
