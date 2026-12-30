@@ -21,6 +21,7 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
 |---|---|
 | API e banco de dados | Usados pelo login, ocorrências, notícias e Fale Conosco |
 | Mapa e indicadores na página inicial | Funcionando, com os registros do banco |
+| Contatos de emergência na página inicial | Disponível, com [conteúdo fixo](frontend/src/data/emergency-contacts.ts) |
 | Notícias | Funcionando. A publicação é feita [por comando](docs/backend.md#notícias) |
 | Página Quem Somos | Disponível, com conteúdo fixo |
 | Registro de ocorrências | Funcionando, sem exigir login. A publicação depende de [aprovação](docs/backend.md#moderação), na página restrita a moderadores |
