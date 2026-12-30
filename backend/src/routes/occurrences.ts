@@ -46,11 +46,6 @@ const occurrenceSchema = {
   },
 };
 
-const createResponseSchema = {
-  type: 'object',
-  properties: { occurrence: occurrenceSchema },
-};
-
 const listResponseSchema = {
   type: 'object',
   properties: { occurrences: { type: 'array', items: occurrenceSchema } },
@@ -76,12 +71,12 @@ export default async function occurrenceRoutes(app: FastifyInstance) {
     '/occurrences',
     {
       config: { rateLimit: { max: 5, timeWindow: '1 minute' } },
-      schema: { body: createSchema, response: { 201: createResponseSchema } },
+      schema: { body: createSchema },
     },
     async (request, reply) => {
-      const occurrence = await createOccurrence(app.prisma, request.body);
+      await createOccurrence(app.prisma, request.body);
 
-      return reply.status(201).send({ occurrence });
+      return reply.status(204).send();
     }
   );
 

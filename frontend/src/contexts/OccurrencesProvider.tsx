@@ -7,10 +7,8 @@ import {
 } from 'react';
 
 import {
-  createOccurrence,
   getOccurrences,
   getStatistics,
-  type NewOccurrence,
   type Occurrence,
   type Statistics,
 } from '../services/occurrences';
@@ -63,17 +61,9 @@ export default function OccurrencesProvider({
     };
   }, [refresh]);
 
-  const register = useCallback(
-    async (occurrence: NewOccurrence) => {
-      await createOccurrence(occurrence);
-      await refresh();
-    },
-    [refresh]
-  );
-
   const value = useMemo(
-    () => ({ occurrences, statistics, hasError, register }),
-    [occurrences, statistics, hasError, register]
+    () => ({ occurrences, statistics, hasError }),
+    [occurrences, statistics, hasError]
   );
 
   return (

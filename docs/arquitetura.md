@@ -81,7 +81,7 @@ docker compose exec web yarn lint
 
 ## Mapa e indicadores
 
-- `OccurrencesProvider` busca as ocorrências e o total do ano ao abrir o site, a cada minuto e depois de um registro.
+- `OccurrencesProvider` busca as ocorrências aprovadas e o total do ano ao abrir o site e a cada minuto.
 - A API arredonda as posições. Registros próximos ficam na mesma posição e viram um único marcador.
 - A área é de alta incidência (vermelha) com 3 ou mais registros. Com menos, é um alerta local (azul). A contagem
   considera o filtro escolhido.

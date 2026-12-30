@@ -1,8 +1,8 @@
 import { useState, type FormEvent, type MouseEvent } from 'react';
 
-import { useOccurrences } from '../../contexts/occurrences-context';
 import { getErrorMessage } from '../../services/api';
 import {
+  createOccurrence,
   OCCURRENCE_TYPES,
   type OccurrenceType,
 } from '../../services/occurrences';
@@ -16,7 +16,6 @@ interface OccurrenceModalProps {
 }
 
 export default function OccurrenceModal({ onClose }: OccurrenceModalProps) {
-  const { register } = useOccurrences();
   const [position, setPosition] = useState<Position | null>(null);
   const [error, setError] = useState('');
   const [isSending, setIsSending] = useState(false);
@@ -38,7 +37,7 @@ export default function OccurrenceModal({ onClose }: OccurrenceModalProps) {
     setError('');
 
     try {
-      await register({
+      await createOccurrence({
         type: read('type') as OccurrenceType,
         description: read('description') || undefined,
         zipCode: read('zipCode') || undefined,
@@ -69,7 +68,8 @@ export default function OccurrenceModal({ onClose }: OccurrenceModalProps) {
       <Modal title='Registro de Ocorrência' onClose={onClose}>
         <div className='form'>
           <p className='form-notice' role='status'>
-            Ocorrência registrada. Ela já aparece no mapa, sem identificar você.
+            Ocorrência recebida. Ela aparecerá no mapa depois de analisada, sem
+            identificar você.
           </p>
           <div className='occurrence-actions'>
             <button
@@ -88,7 +88,7 @@ export default function OccurrenceModal({ onClose }: OccurrenceModalProps) {
   return (
     <Modal
       title='Registro de Ocorrência'
-      description='Seu relato é anônimo e atualiza a mancha criminal em tempo real.'
+      description='Seu relato é anônimo e aparece no mapa depois de analisado.'
       onClose={onClose}
     >
       <form className='form' onSubmit={handleSubmit}>

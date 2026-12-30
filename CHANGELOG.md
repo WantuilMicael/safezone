@@ -32,6 +32,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Testes automatizados da API e das telas, com ambiente próprio em `compose.test.yaml`.
 - Verificação automática de tipos, lint e testes a cada pull request.
 - `docs/testes.md` com as instruções de uso.
+- Moderação: ocorrências só aparecem no mapa e nos indicadores depois de aprovadas, com comandos para aprovar e recusar.
 
 ### Alterado
 
@@ -52,6 +53,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Logs de acesso deixam de registrar o IP dos visitantes.
 - Mapa e indicadores usam os registros do banco. As ocorrências de exemplo foram removidas.
 - Notícias passam a vir do banco, e a mais recente ganha destaque.
+- Título do mapa e textos do formulário deixam de prometer publicação em tempo real.
 
 ### Corrigido
 

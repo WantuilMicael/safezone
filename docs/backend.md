@@ -29,9 +29,9 @@ backend/
 | POST | `/api/auth/login` | `200` com o usuário, ou `401` se os dados não conferem |
 | POST | `/api/auth/logout` | `204`, com a sessão encerrada |
 | GET | `/api/auth/me` | `200` com o usuário da sessão, ou `null` se não houver |
-| GET | `/api/occurrences` | `200` com as 500 ocorrências mais recentes, só com dados públicos |
-| POST | `/api/occurrences` | `201` com os dados públicos da ocorrência registrada |
-| GET | `/api/statistics` | `200` com o ano atual e o total de ocorrências do ano |
+| GET | `/api/occurrences` | `200` com as 500 ocorrências aprovadas mais recentes, só com dados públicos |
+| POST | `/api/occurrences` | `204`, com a ocorrência guardada para análise |
+| GET | `/api/statistics` | `200` com o ano atual e o total de ocorrências aprovadas do ano |
 | GET | `/api/news` | `200` com as notícias mais recentes. Aceita `?limit=`, de 1 a 50 |
 | POST | `/api/contact` | `204`, com a mensagem do Fale Conosco guardada |
 
@@ -50,7 +50,7 @@ Erros têm sempre o mesmo formato. Detalhes de erros internos ficam somente no l
 |---|---|
 | `users` | Usuários. A senha é guardada somente como hash |
 | `sessions` | Sessões abertas. Guarda somente o hash do código de acesso |
-| `occurrences` | Ocorrências registradas |
+| `occurrences` | Ocorrências registradas, com a situação: pendente, aprovada ou recusada |
 | `news` | Notícias |
 | `contact_messages` | Mensagens do Fale Conosco |
 
@@ -101,7 +101,27 @@ Ainda não há recuperação de senha nem confirmação de e-mail, pois dependem
   desloca o ponto em até cerca de 750 metros.
 - A API aceita somente pontos dentro do retângulo que envolve o estado do Rio de Janeiro.
 - Cada endereço IP pode registrar 5 ocorrências por minuto.
-- Não há moderação: o registro aparece no mapa assim que é enviado.
+- O registro só aparece no mapa e nos indicadores depois de aprovado.
+
+### Moderação
+
+Toda ocorrência entra como pendente. **Ninguém é avisado quando chega uma nova**: é preciso consultar a lista.
+
+| Ação | Comando |
+|---|---|
+| Ver as pendentes, da mais antiga para a mais recente | `docker compose exec api yarn occurrences pending` |
+| Aprovar | `docker compose exec api yarn occurrences approve <id>` |
+| Recusar | `docker compose exec api yarn occurrences reject <id>` |
+| Ver as aprovadas ou as recusadas | `docker compose exec api yarn occurrences approved` ou `rejected` |
+
+Em produção, troque `docker compose exec api yarn occurrences` por
+`docker compose -f compose.prod.yaml exec api node dist/scripts/occurrences.js`.
+
+- O moderador vê tipo, descrição, bairro, município, data e posição aproximada. Endereço, CEP e ponto exato
+  continuam ocultos.
+- A decisão pode ser mudada: basta aprovar uma recusada ou recusar uma aprovada.
+- Recusar não apaga o registro. O prazo de guarda das recusadas ainda não foi definido.
+- O bairro e o município aparecem no mapa como foram escritos. Confira-os antes de aprovar.
 
 ## Notícias
 

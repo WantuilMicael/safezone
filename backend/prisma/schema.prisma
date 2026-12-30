@@ -10,12 +10,12 @@ datasource db {
 }
 
 model User {
-  id           String   @id @default(uuid()) @db.Uuid
-  name         String   @db.VarChar(120)
-  email        String   @unique @db.VarChar(254)
-  passwordHash String   @map("password_hash")
-  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  id           String    @id @default(uuid()) @db.Uuid
+  name         String    @db.VarChar(120)
+  email        String    @unique @db.VarChar(254)
+  passwordHash String    @map("password_hash")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
   sessions     Session[]
 
   @@map("users")
@@ -44,21 +44,32 @@ enum OccurrenceType {
   @@map("occurrence_type")
 }
 
+enum OccurrenceStatus {
+  PENDING  @map("pending")
+  APPROVED @map("approved")
+  REJECTED @map("rejected")
+
+  @@map("occurrence_status")
+}
+
 /// Reports are anonymous: this table must never reference the user or store
 /// data that identifies who made the report.
 model Occurrence {
-  id           String         @id @default(uuid()) @db.Uuid
+  id           String           @id @default(uuid()) @db.Uuid
+  /// Only approved occurrences are public
+  status       OccurrenceStatus @default(PENDING)
   type         OccurrenceType
-  description  String?        @db.VarChar(2000)
-  zipCode      String?        @map("zip_code") @db.Char(8)
-  address      String         @db.VarChar(200)
-  neighborhood String         @db.VarChar(120)
-  city         String         @db.VarChar(120)
-  state        String         @db.VarChar(60)
-  latitude     Decimal?       @db.Decimal(9, 6)
-  longitude    Decimal?       @db.Decimal(9, 6)
-  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  description  String?          @db.VarChar(2000)
+  zipCode      String?          @map("zip_code") @db.Char(8)
+  address      String           @db.VarChar(200)
+  neighborhood String           @db.VarChar(120)
+  city         String           @db.VarChar(120)
+  state        String           @db.VarChar(60)
+  latitude     Decimal?         @db.Decimal(9, 6)
+  longitude    Decimal?         @db.Decimal(9, 6)
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
 
+  @@index([status, createdAt])
   @@index([type, createdAt])
   @@index([createdAt])
   @@map("occurrences")
