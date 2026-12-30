@@ -4,7 +4,8 @@ export interface ContactMessage {
   name: string;
   email: string;
   phone?: string;
-  zipCode?: string;
+  city?: string;
+  state?: string;
   message: string;
 }
 

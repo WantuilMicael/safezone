@@ -32,6 +32,9 @@ test('sends a contact message', async ({ page }) => {
   await page.goto('/faleconosco');
   await page.getByLabel('Nome').fill('Ana Teste');
   await page.getByLabel('E-mail').fill('ana@example.com');
+  await expect(page.getByLabel('CEP')).toHaveCount(0);
+  await page.getByLabel('Cidade').fill('São Gonçalo');
+  await page.getByLabel('Estado').fill('Rio de Janeiro');
   await page.getByLabel('Mensagem').fill('Mensagem de teste');
   await page.getByRole('button', { name: 'Enviar Mensagem' }).click();
 
