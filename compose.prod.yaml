@@ -1,11 +1,60 @@
-# Production version, built and served by Nginx
+# Production version. Requires the .env file described in docs/docker.md
 name: safezone-prod
 
+x-database-url: &database-url
+  DATABASE_URL: postgresql://safezone:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no arquivo .env}@db:5432/safezone
+
 services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: safezone
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: safezone
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U safezone -d safezone"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: ./backend
+      target: migrate
+    environment: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ./backend
+      target: prod
+    init: true
+    environment: *database-url
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3333/api/health/ready"]
+      interval: 10s
+      timeout: 6s
+      retries: 6
+    restart: unless-stopped
+
   web:
     build:
-      context: .
+      context: ./frontend
       target: prod
     ports:
       - "8080:8080"
+    depends_on:
+      api:
+        condition: service_healthy
     restart: unless-stopped
+
+volumes:
+  db-data:

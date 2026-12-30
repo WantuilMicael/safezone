@@ -1,0 +1,10 @@
+# Send only what the image needs
+*
+!package.json
+!yarn.lock
+!tsconfig.json
+!eslint.config.js
+!prisma.config.ts
+!prisma/
+!src/
+src/generated/

@@ -9,6 +9,9 @@ coverage/
 # production
 dist/
 
+# generated code
+backend/src/generated/
+
 # environment variables (only the example file is versioned)
 .env
 .env.*
