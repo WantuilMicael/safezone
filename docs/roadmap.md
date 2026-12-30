@@ -19,6 +19,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 8 | `feat/occurrence-moderation` | Aprovação das ocorrências antes da publicação, por comando | Concluída |
 | 8 | `feat/moderation-page` | Tela restrita para moderadores | Concluída |
 | 9 | `feat/emergency-contacts` | Contatos das forças policiais na página inicial | Concluída |
+| 10 | `feat/password-visibility` | Botão para mostrar e ocultar a senha | Concluída |
 
 ## Problemas conhecidos
 

@@ -88,6 +88,7 @@ docker compose exec db psql -U safezone
 
 - A conta tem nome, e-mail e senha. O e-mail não diferencia maiúsculas de minúsculas.
 - A senha tem de 8 a 128 caracteres e é guardada com hash Argon2id.
+- Os campos de senha têm um botão para mostrar e ocultar o texto, que começa sempre oculto.
 - A sessão dura 7 dias e fica em um cookie que o JavaScript da página não consegue ler (`HttpOnly`). Sair da
   conta apaga a sessão do banco.
 - O login responde da mesma forma se o e-mail não existe ou se a senha está errada.

@@ -4,6 +4,7 @@ import { MdOutlineShield } from 'react-icons/md';
 import { useAuth } from '../../contexts/auth-context';
 import { getErrorMessage } from '../../services/api';
 import Modal from '../Modal';
+import PasswordField from '../PasswordField';
 
 import './LoginModal.css';
 
@@ -123,16 +124,13 @@ export default function LoginModal({ onClose }: LoginModalProps) {
               required
             />
           </label>
-          <label className='field label-md'>
-            Senha
-            <input
-              type='password'
-              name='password'
-              autoComplete='current-password'
-              placeholder='••••••••'
-              required
-            />
-          </label>
+          <PasswordField
+            label='Senha'
+            name='password'
+            autoComplete='current-password'
+            placeholder='••••••••'
+            required
+          />
           {noticeMessage}
           <div className='login-actions'>
             <button
@@ -180,30 +178,24 @@ export default function LoginModal({ onClose }: LoginModalProps) {
             />
           </label>
           <div className='login-passwords'>
-            <label className='field label-md'>
-              Senha
-              <input
-                type='password'
-                name='password'
-                autoComplete='new-password'
-                minLength={MIN_PASSWORD_LENGTH}
-                maxLength={128}
-                placeholder='••••••••'
-                required
-              />
-            </label>
-            <label className='field label-md'>
-              Confirmar Senha
-              <input
-                type='password'
-                name='passwordConfirmation'
-                autoComplete='new-password'
-                minLength={MIN_PASSWORD_LENGTH}
-                maxLength={128}
-                placeholder='••••••••'
-                required
-              />
-            </label>
+            <PasswordField
+              label='Senha'
+              name='password'
+              autoComplete='new-password'
+              minLength={MIN_PASSWORD_LENGTH}
+              maxLength={128}
+              placeholder='••••••••'
+              required
+            />
+            <PasswordField
+              label='Confirmar Senha'
+              name='passwordConfirmation'
+              autoComplete='new-password'
+              minLength={MIN_PASSWORD_LENGTH}
+              maxLength={128}
+              placeholder='••••••••'
+              required
+            />
           </div>
           <p className='login-hint text-muted'>
             A senha deve ter pelo menos {MIN_PASSWORD_LENGTH} caracteres.
