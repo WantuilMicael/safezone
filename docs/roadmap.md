@@ -16,12 +16,14 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 6 | `feat/news` | Notícias vindas da API | Concluída |
 | 6 | `feat/contact` | Envio do Fale Conosco | Concluída |
 | 7 | `test/ci-quality` | Testes integrados e CI | Concluída |
+| 8 | `feat/occurrence-moderation` | Aprovação das ocorrências antes da publicação, por comando | Em homologação |
+| 8 | `feat/moderation-page` | Tela restrita para moderadores | Pendente |
 
 ## Problemas conhecidos
 
 - A recuperação de senha ainda não está disponível. A tela avisa o usuário.
 - Ninguém é avisado quando chega uma mensagem do Fale Conosco, e falta definir por quanto tempo guardá-las.
-- Os registros de ocorrência são publicados sem moderação. O bairro e o município são texto livre e aparecem no mapa.
+- Ninguém é avisado quando chega uma ocorrência para analisar, e falta definir por quanto tempo guardar as recusadas.
 - Os textos e as imagens das notícias iniciais vieram do layout e não foram verificados. Devem ser conferidos antes da publicação.
 - Endereços inexistentes mostram uma página sem conteúdo.
 
@@ -33,4 +35,5 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 - O local da ocorrência é marcado em um mapa no formulário, campo que não existe no layout. O público vê somente uma posição aproximada.
 - Notícias publicadas por comando, pois o layout não tem área administrativa.
 - Mensagens do Fale Conosco guardadas no banco e lidas por comando.
+- Ocorrências publicadas somente depois da aprovação de um moderador. Por isso, o mapa deixou de ser apresentado como "em tempo real".
 - Área de alta incidência: 3 ou mais registros na mesma área.

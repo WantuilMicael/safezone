@@ -68,7 +68,7 @@ export default function OccurrenceMap() {
     }
 
     if (statistics && areas.length === 0) {
-      return 'Nenhuma ocorrência registrada.';
+      return 'Nenhuma ocorrência publicada.';
     }
 
     return null;
@@ -79,7 +79,7 @@ export default function OccurrenceMap() {
       <div className='map-toolbar'>
         <h2 id='map-heading' className='map-heading title-md'>
           <MdOutlineMap size={18} aria-hidden />
-          Mancha Criminal em Tempo Real — São Gonçalo e Região
+          Mancha Criminal — São Gonçalo e Região
         </h2>
         <div
           className='map-filters'

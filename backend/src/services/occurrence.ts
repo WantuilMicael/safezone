@@ -1,5 +1,6 @@
 import type {
   Occurrence,
+  OccurrenceStatus,
   OccurrenceType,
   PrismaClient,
 } from '../generated/prisma/client.js';
@@ -43,8 +44,8 @@ function toPublic(occurrence: Occurrence) {
 export async function createOccurrence(
   prisma: PrismaClient,
   data: NewOccurrence
-) {
-  const occurrence = await prisma.occurrence.create({
+): Promise<void> {
+  await prisma.occurrence.create({
     data: {
       type: data.type,
       description: data.description?.trim() || null,
@@ -57,13 +58,15 @@ export async function createOccurrence(
       longitude: data.longitude,
     },
   });
-
-  return toPublic(occurrence);
 }
 
 export async function listOccurrences(prisma: PrismaClient) {
   const occurrences = await prisma.occurrence.findMany({
-    where: { latitude: { not: null }, longitude: { not: null } },
+    where: {
+      status: 'APPROVED',
+      latitude: { not: null },
+      longitude: { not: null },
+    },
     orderBy: { createdAt: 'desc' },
     take: MAX_LISTED,
   });
@@ -79,8 +82,51 @@ export async function getStatistics(prisma: PrismaClient) {
     }).format(new Date())
   );
   const totalOccurrences = await prisma.occurrence.count({
-    where: { createdAt: { gte: new Date(`${year}-01-01T00:00:00-03:00`) } },
+    where: {
+      status: 'APPROVED',
+      createdAt: { gte: new Date(`${year}-01-01T00:00:00-03:00`) },
+    },
   });
 
   return { year, totalOccurrences };
+}
+
+/**
+ * Moderators see the public data and the description. The address, zip code
+ * and exact position stay hidden from them too.
+ */
+export async function listForModeration(
+  prisma: PrismaClient,
+  status: OccurrenceStatus,
+  limit: number
+) {
+  const [occurrences, total] = await Promise.all([
+    prisma.occurrence.findMany({
+      where: { status },
+      // Whoever has waited the longest is reviewed first
+      orderBy: { createdAt: status === 'PENDING' ? 'asc' : 'desc' },
+      take: limit,
+    }),
+    prisma.occurrence.count({ where: { status } }),
+  ]);
+
+  return {
+    occurrences: occurrences.map((occurrence) => ({
+      ...toPublic(occurrence),
+      description: occurrence.description,
+    })),
+    total,
+  };
+}
+
+export async function setOccurrenceStatus(
+  prisma: PrismaClient,
+  id: string,
+  status: 'APPROVED' | 'REJECTED'
+): Promise<boolean> {
+  const { count } = await prisma.occurrence.updateMany({
+    where: { id },
+    data: { status },
+  });
+  return count > 0;
 }
