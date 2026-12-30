@@ -13,7 +13,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 5 | `feat/api-base` | API e banco de dados | Concluída |
 | 6 | `feat/auth` | Cadastro e login | Concluída |
 | 6 | `feat/occurrences` | Registro de ocorrências, mapa e indicadores | Concluída |
-| 6 | `feat/news` | Notícias vindas da API | Em homologação |
+| 6 | `feat/news` | Notícias vindas da API | Concluída |
 | 6 | `feat/contact` | Envio do Fale Conosco | Pendente |
 | 7 | `test/ci-quality` | Testes integrados e CI | Pendente |
 
