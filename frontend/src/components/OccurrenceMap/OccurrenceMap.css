@@ -78,7 +78,7 @@
   background-color: var(--color-primary);
 }
 
-.map-error {
+.map-message {
   position: absolute;
   top: var(--space-md);
   left: 50%;
@@ -110,6 +110,11 @@
 .map-detail svg {
   flex-shrink: 0;
   margin-top: 2px;
+}
+
+.map-detail div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .map-detail p + p {
@@ -202,7 +207,7 @@
     bottom: 28px;
   }
 
-  .map-error {
+  .map-message {
     top: 104px;
   }
 }

@@ -1,0 +1,32 @@
+.location-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.location-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+}
+
+.location-center {
+  color: var(--color-primary);
+}
+
+.location-center:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+.location-map {
+  height: 200px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface-muted);
+  font-family: var(--font-body);
+  isolation: isolate;
+  cursor: crosshair;
+}

@@ -12,15 +12,15 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 4 | `feat/new-layout` | Telas e modais conforme o novo layout | Concluída |
 | 5 | `feat/api-base` | API e banco de dados | Concluída |
 | 6 | `feat/auth` | Cadastro e login | Concluída |
-| 6 | `feat/occurrences` | Registro de ocorrências, mapa e indicadores | Pendente |
+| 6 | `feat/occurrences` | Registro de ocorrências, mapa e indicadores | Concluída |
 | 6 | `feat/news` | Notícias vindas da API | Pendente |
 | 6 | `feat/contact` | Envio do Fale Conosco | Pendente |
 | 7 | `test/ci-quality` | Testes integrados e CI | Pendente |
 
 ## Problemas conhecidos
 
-- Recuperação de senha, registro de ocorrência e Fale Conosco ainda não enviam dados. As telas avisam o usuário.
-- As ocorrências do mapa são exemplos do layout e devem ser substituídas por dados reais antes da publicação.
+- Recuperação de senha e Fale Conosco ainda não enviam dados. As telas avisam o usuário.
+- Os registros de ocorrência são publicados sem moderação. O bairro e o município são texto livre e aparecem no mapa.
 - Endereços inexistentes mostram uma página sem conteúdo.
 
 ## Decisões tomadas
@@ -28,3 +28,5 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 - Mapa: Leaflet com OpenStreetMap.
 - Tom de vermelho: `#9F1F1F`, usado nas telas do layout.
 - API com Fastify, acesso ao banco com Prisma, e código separado em `frontend/` e `backend/`.
+- O local da ocorrência é marcado em um mapa no formulário, campo que não existe no layout. O público vê somente uma posição aproximada.
+- Área de alta incidência: 3 ou mais registros na mesma área.

@@ -19,10 +19,11 @@ src/
   layouts/MainLayout/   Cabeçalho e rodapé comuns a todas as páginas
   pages/                Uma pasta por página: Home, News, About, Contact
   components/           Componentes usados pelas páginas e layouts
-  contexts/             Dados compartilhados entre telas, como o usuário logado
+  contexts/             Dados compartilhados entre telas, como o usuário logado e as ocorrências
   services/             Chamadas à API
   data/                Conteúdo fixo, até as telas usarem a API
   styles/              Estilos compartilhados
+  utils/                Funções de formatação
 ```
 
 ## Convenções
@@ -47,9 +48,9 @@ src/
 | `/quemsomos` | `About` |
 | `/faleconosco` | `Contact` |
 
-## Mapa
+## Imagens do mapa
 
-O componente `OccurrenceMap` usa Leaflet, com imagens do servidor público do OpenStreetMap. Não é preciso chave.
+Os mapas usam Leaflet, pelo componente `MapTiles`, com imagens do servidor público do OpenStreetMap. Não é preciso chave.
 
 - O crédito ao OpenStreetMap é obrigatório e deve continuar visível.
 - O servidor público tem [política de uso](https://operations.osmfoundation.org/policies/tiles/) e não é indicado para grande volume de acessos. Se o site crescer, será preciso contratar um provedor.
@@ -59,8 +60,7 @@ O componente `OccurrenceMap` usa Leaflet, com imagens do servidor público do Op
 
 | Arquivo | Conteúdo |
 |---|---|
-| `data/occurrences.ts` | Ocorrências de exemplo do layout, com posição aproximada dos bairros |
-| `data/statistics.ts` | Indicadores. O percentual é calculado a partir dos outros dois números |
+| `data/statistics.ts` | População do estado, usada no cálculo do percentual |
 | `data/news.ts` | Notícias |
 
 ## Tamanhos de tela
@@ -77,3 +77,11 @@ O componente `OccurrenceMap` usa Leaflet, com imagens do servidor público do Op
 docker compose exec web yarn typecheck
 docker compose exec web yarn lint
 ```
+
+## Mapa e indicadores
+
+- `OccurrencesProvider` busca as ocorrências e o total do ano ao abrir o site, a cada minuto e depois de um registro.
+- A API arredonda as posições. Registros próximos ficam na mesma posição e viram um único marcador.
+- A área é de alta incidência (vermelha) com 3 ou mais registros. Com menos, é um alerta local (azul). A contagem
+  considera o filtro escolhido.
+- O percentual é o total de ocorrências do ano dividido pela população do estado.
