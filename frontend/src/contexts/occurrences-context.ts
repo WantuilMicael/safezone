@@ -1,10 +1,6 @@
 import { createContext, useContext } from 'react';
 
-import type {
-  NewOccurrence,
-  Occurrence,
-  Statistics,
-} from '../services/occurrences';
+import type { Occurrence, Statistics } from '../services/occurrences';
 
 export interface OccurrencesContextValue {
   /** From the most recent to the oldest. */
@@ -12,7 +8,6 @@ export interface OccurrencesContextValue {
   /** Null until the first response from the API. */
   statistics: Statistics | null;
   hasError: boolean;
-  register: (occurrence: NewOccurrence) => Promise<void>;
 }
 
 export const OccurrencesContext = createContext<OccurrencesContextValue | null>(

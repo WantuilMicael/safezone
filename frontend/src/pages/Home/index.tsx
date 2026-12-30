@@ -68,8 +68,8 @@ export default function Home() {
             }
             description={
               statistics
-                ? `Ocorrências registradas em ${statistics.year}`
-                : 'Ocorrências registradas no ano'
+                ? `Ocorrências publicadas em ${statistics.year}`
+                : 'Ocorrências publicadas no ano'
             }
             icon={MdOutlineAnalytics}
             color='secondary'

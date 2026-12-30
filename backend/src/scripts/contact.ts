@@ -3,6 +3,7 @@ import {
   listContactMessages,
   removeContactMessage,
 } from '../services/contact.js';
+import { formatDateTime, isUuid, toBlock, toLine } from './terminal.js';
 
 const MAX_LISTED = 50;
 
@@ -10,44 +11,25 @@ const USAGE = `Uso:
   contact list          Mostra as ${MAX_LISTED} mensagens mais recentes
   contact remove <id>   Remove a mensagem`;
 
-const dateFormat = new Intl.DateTimeFormat('pt-BR', {
-  dateStyle: 'short',
-  timeStyle: 'short',
-  timeZone: 'America/Sao_Paulo',
-});
-
-/**
- * Anyone can send a message, so control characters are removed: they could
- * change what the terminal shows.
- */
-function toSafeText(text: string): string {
-  return text.replace(/[^\P{C}\n]/gu, '');
-}
-
 async function list(): Promise<string> {
   const { messages, total } = await listContactMessages(prisma, MAX_LISTED);
   const blocks = messages.map((item) =>
     [
       `ID: ${item.id}`,
-      `Data: ${dateFormat.format(item.createdAt)}`,
-      `Nome: ${item.name}`,
-      `E-mail: ${item.email}`,
+      `Data: ${formatDateTime(item.createdAt)}`,
+      `Nome: ${toLine(item.name)}`,
+      `E-mail: ${toLine(item.email)}`,
       `Celular: ${item.phone ?? '-'}`,
       `CEP: ${item.zipCode ?? '-'}`,
-      // The indentation keeps the text from imitating the fields above
-      `Mensagem:\n    ${item.message.replace(/\r?\n/g, '\n    ')}`,
+      `Mensagem:\n${toBlock(item.message)}`,
     ].join('\n')
   );
 
-  return toSafeText(
-    [...blocks, `Mostrando ${messages.length} de ${total}.`].join('\n\n')
-  );
+  return [...blocks, `Mostrando ${messages.length} de ${total}.`].join('\n\n');
 }
 
 async function remove(id: string): Promise<string> {
-  const isId = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id);
-
-  if (!isId || !(await removeContactMessage(prisma, id))) {
+  if (!isUuid(id) || !(await removeContactMessage(prisma, id))) {
     throw new Error(`Mensagem não encontrada: ${id}`);
   }
 
