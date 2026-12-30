@@ -9,16 +9,21 @@ import {
 } from 'react-icons/md';
 import { Link } from 'react-router-dom';
 
+import { useOccurrences } from '../../contexts/occurrences-context';
 import NewsCard from '../../components/NewsCard';
 import OccurrenceMap from '../../components/OccurrenceMap';
 import OccurrenceModal from '../../components/OccurrenceModal';
 import StatCard from '../../components/StatCard';
 import { news } from '../../data/news';
-import { statistics } from '../../data/statistics';
+import { STATE_POPULATION } from '../../data/statistics';
+import { formatNumber, formatPercent } from '../../utils/format';
 
 import './Home.css';
 
+const NO_VALUE = '—';
+
 export default function Home() {
+  const { statistics } = useOccurrences();
   const [isOccurrenceOpen, setIsOccurrenceOpen] = useState(false);
 
   return (
@@ -56,21 +61,31 @@ export default function Home() {
         <div className='card-grid'>
           <StatCard
             title='Total de registros'
-            value={statistics.totalOccurrences}
-            description={`Ocorrências consolidadas em ${statistics.year}`}
+            value={
+              statistics ? formatNumber(statistics.totalOccurrences) : NO_VALUE
+            }
+            description={
+              statistics
+                ? `Ocorrências registradas em ${statistics.year}`
+                : 'Ocorrências registradas no ano'
+            }
             icon={MdOutlineAnalytics}
             color='secondary'
           />
           <StatCard
             title='População do estado do RJ'
-            value={statistics.statePopulation}
+            value={formatNumber(STATE_POPULATION)}
             description='Base demográfica estadual de referência'
             icon={MdOutlineGroups}
             color='primary'
           />
           <StatCard
             title='Eventos por habitantes (%)'
-            value={statistics.occurrencesPerInhabitant}
+            value={
+              statistics
+                ? formatPercent(statistics.totalOccurrences / STATE_POPULATION)
+                : NO_VALUE
+            }
             description='Índice proporcional de incidência'
             icon={MdPercent}
             color='secondary'

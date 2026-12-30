@@ -3,33 +3,38 @@ import { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { IconType } from 'react-icons';
 import {
+  MdDirectionsWalk,
   MdOutlineDirectionsCar,
-  MdOutlineLocalShipping,
-  MdOutlineShield,
+  MdOutlineShoppingBag,
   MdOutlineWarningAmber,
 } from 'react-icons/md';
 import { Circle, Marker } from 'react-leaflet';
 
-import type { Occurrence } from '../../data/occurrences';
+import {
+  OCCURRENCE_TYPES,
+  type OccurrenceType,
+} from '../../services/occurrences';
+import type { Area } from './areas';
 
 const HEAT_COLORS = { high: '#9f1f1f', alert: '#103964' };
 
-const TYPE_ICONS: Record<string, IconType> = {
-  'Roubo de Veículo': MdOutlineDirectionsCar,
-  'Furto de Carga': MdOutlineLocalShipping,
-  'Tentativa de Assalto': MdOutlineShield,
+const TYPE_ICONS: Record<OccurrenceType, IconType> = {
+  VEHICLE_ROBBERY: MdOutlineDirectionsCar,
+  MASS_ROBBERY: MdOutlineWarningAmber,
+  THEFT: MdOutlineShoppingBag,
+  PEDESTRIAN_ROBBERY: MdDirectionsWalk,
 };
 
 interface OccurrenceMarkerProps {
-  occurrence: Occurrence;
-  onSelect: (id: number) => void;
+  area: Area;
+  onSelect: (id: string) => void;
 }
 
 export default function OccurrenceMarker({
-  occurrence,
+  area,
   onSelect,
 }: OccurrenceMarkerProps) {
-  const { id, level, location, position, type } = occurrence;
+  const { id, latest, level, position } = area;
   // Leaflet owns the marker element, so React draws the icon through a portal
   const [container] = useState(() => document.createElement('span'));
   const icon = useMemo(
@@ -41,10 +46,11 @@ export default function OccurrenceMarker({
       }),
     [container, level]
   );
-  const Icon = TYPE_ICONS[type] ?? MdOutlineWarningAmber;
+  const Icon = TYPE_ICONS[latest.type];
 
   return (
     <>
+      {/* The radius covers the difference to the exact position */}
       <Circle
         center={position}
         radius={800}
@@ -58,7 +64,7 @@ export default function OccurrenceMarker({
       <Marker
         position={position}
         icon={icon}
-        title={`${type}: ${location}`}
+        title={`${OCCURRENCE_TYPES[latest.type]}: ${latest.neighborhood}`}
         eventHandlers={{
           click: () => onSelect(id),
           keydown: ({ originalEvent }) => {
