@@ -45,6 +45,7 @@ fica acessível fora do Docker.
 3. Acesse <http://localhost:8080>.
 
 - O `.env` não vai para o GitHub.
+- Fora de `localhost`, o login exige que o site seja publicado com HTTPS.
 - A senha é gravada quando o banco é criado. Mudar o `.env` depois não altera a senha do banco existente.
 - O Nginx e a API rodam com usuários sem privilégios de administrador.
 - Para encerrar: `docker compose -f compose.prod.yaml down`. **Não use `-v` em produção**, pois apaga os dados.

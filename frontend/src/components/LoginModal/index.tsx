@@ -1,11 +1,20 @@
 import { useState, type FormEvent } from 'react';
 import { MdOutlineShield } from 'react-icons/md';
 
+import { useAuth } from '../../contexts/auth-context';
+import { ApiError } from '../../services/api';
 import Modal from '../Modal';
 
 import './LoginModal.css';
 
 type Tab = 'login' | 'register';
+
+interface Notice {
+  text: string;
+  isError: boolean;
+}
+
+const MIN_PASSWORD_LENGTH = 8;
 
 interface LoginModalProps {
   onClose: () => void;
@@ -13,17 +22,73 @@ interface LoginModalProps {
 
 export default function LoginModal({ onClose }: LoginModalProps) {
   const [activeTab, setActiveTab] = useState<Tab>('login');
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState<Notice | null>(null);
+  const [isSending, setIsSending] = useState(false);
+  const { login, register } = useAuth();
 
   const changeTab = (tab: Tab) => {
     setActiveTab(tab);
-    setNotice('');
+    setNotice(null);
   };
 
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    setNotice('O acesso com conta ainda não está disponível.');
+  const showError = (text: string) => setNotice({ text, isError: true });
+
+  const send = async (action: () => Promise<void>) => {
+    setIsSending(true);
+    setNotice(null);
+
+    try {
+      await action();
+      onClose();
+    } catch (error) {
+      showError(
+        error instanceof ApiError
+          ? error.message
+          : 'Ocorreu um erro inesperado. Tente novamente.'
+      );
+      setIsSending(false);
+    }
   };
+
+  const handleLogin = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+
+    send(() =>
+      login({
+        email: String(data.get('email')),
+        password: String(data.get('password')),
+      })
+    );
+  };
+
+  const handleRegister = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const password = String(data.get('password'));
+
+    if (password !== data.get('passwordConfirmation')) {
+      showError('As senhas não são iguais.');
+      return;
+    }
+
+    send(() =>
+      register({
+        name: String(data.get('name')),
+        email: String(data.get('email')),
+        password,
+      })
+    );
+  };
+
+  const noticeMessage = notice && (
+    <p
+      className={`form-notice ${notice.isError ? 'form-notice--error' : ''}`}
+      role={notice.isError ? 'alert' : 'status'}
+    >
+      {notice.text}
+    </p>
+  );
 
   return (
     <Modal
@@ -51,7 +116,7 @@ export default function LoginModal({ onClose }: LoginModalProps) {
       </div>
 
       {activeTab === 'login' ? (
-        <form key='login' className='form' onSubmit={handleSubmit}>
+        <form key='login' className='form' onSubmit={handleLogin}>
           <label className='field label-md'>
             Usuário ou E-mail
             <input
@@ -72,28 +137,31 @@ export default function LoginModal({ onClose }: LoginModalProps) {
               required
             />
           </label>
-          {notice && (
-            <p className='form-notice' role='status'>
-              {notice}
-            </p>
-          )}
+          {noticeMessage}
           <div className='login-actions'>
             <button
               type='button'
               className='login-forgot label-md'
               onClick={() =>
-                setNotice('A recuperação de senha ainda não está disponível.')
+                setNotice({
+                  text: 'A recuperação de senha ainda não está disponível.',
+                  isError: false,
+                })
               }
             >
               Esqueci minha senha
             </button>
-            <button type='submit' className='button button--secondary label-lg'>
+            <button
+              type='submit'
+              className='button button--secondary label-lg'
+              disabled={isSending}
+            >
               Entrar
             </button>
           </div>
         </form>
       ) : (
-        <form key='register' className='form' onSubmit={handleSubmit}>
+        <form key='register' className='form' onSubmit={handleRegister}>
           <label className='field label-md'>
             Usuário ou E-mail
             <input
@@ -109,6 +177,7 @@ export default function LoginModal({ onClose }: LoginModalProps) {
             <input
               type='text'
               name='name'
+              maxLength={120}
               autoComplete='name'
               placeholder='João Rodrigues Santana Fonseca'
               required
@@ -121,6 +190,8 @@ export default function LoginModal({ onClose }: LoginModalProps) {
                 type='password'
                 name='password'
                 autoComplete='new-password'
+                minLength={MIN_PASSWORD_LENGTH}
+                maxLength={128}
                 placeholder='••••••••'
                 required
               />
@@ -131,18 +202,23 @@ export default function LoginModal({ onClose }: LoginModalProps) {
                 type='password'
                 name='passwordConfirmation'
                 autoComplete='new-password'
+                minLength={MIN_PASSWORD_LENGTH}
+                maxLength={128}
                 placeholder='••••••••'
                 required
               />
             </label>
           </div>
-          {notice && (
-            <p className='form-notice' role='status'>
-              {notice}
-            </p>
-          )}
+          <p className='login-hint text-muted'>
+            A senha deve ter pelo menos {MIN_PASSWORD_LENGTH} caracteres.
+          </p>
+          {noticeMessage}
           <div className='login-actions login-actions--end'>
-            <button type='submit' className='button button--secondary label-lg'>
+            <button
+              type='submit'
+              className='button button--secondary label-lg'
+              disabled={isSending}
+            >
               Cadastrar
             </button>
           </div>

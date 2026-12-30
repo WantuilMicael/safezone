@@ -14,6 +14,20 @@ export default fp(async (app) => {
       });
     }
 
+    if (error.validation) {
+      return reply.status(400).send({
+        statusCode: 400,
+        message: 'Dados inválidos. Confira os campos e tente novamente.',
+      });
+    }
+
+    if (statusCode === 429) {
+      return reply.status(429).send({
+        statusCode,
+        message: 'Muitas tentativas. Aguarde um minuto e tente novamente.',
+      });
+    }
+
     return reply.status(statusCode).send({
       statusCode,
       message: error.message,

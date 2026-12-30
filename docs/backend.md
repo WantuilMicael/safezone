@@ -1,7 +1,7 @@
 # Backend
 
-API em Node.js com TypeScript, Fastify e Prisma, com banco PostgreSQL 18. Nesta etapa a API tem
-somente a base. As telas ainda não usam a API; isso acontece na etapa 6.
+API em Node.js com TypeScript, Fastify e Prisma, com banco PostgreSQL 18. Por enquanto, só o
+cadastro e o login usam a API. As demais telas serão ligadas nas próximas partes da etapa 6.
 
 ```text
 backend/
@@ -14,6 +14,7 @@ backend/
     config/env.ts       Lê e valida as variáveis de ambiente
     plugins/            Conexão com o banco e tratamento de erros
     routes/             Rotas da API
+    services/           Regras de senha e sessão
     generated/          Cliente do Prisma, gerado automaticamente e não versionado
 ```
 
@@ -23,6 +24,10 @@ backend/
 |---|---|---|
 | GET | `/api/health` | `200` se a API está no ar |
 | GET | `/api/health/ready` | `200` se o banco responde, `503` se não |
+| POST | `/api/auth/register` | `201` com o usuário, já com a sessão iniciada. `409` se o e-mail já tem conta |
+| POST | `/api/auth/login` | `200` com o usuário, ou `401` se os dados não conferem |
+| POST | `/api/auth/logout` | `204`, com a sessão encerrada |
+| GET | `/api/auth/me` | `200` com o usuário da sessão, ou `null` se não houver |
 
 O navegador acessa a API pelo mesmo endereço do site, no caminho `/api`. O Vite, em desenvolvimento,
 e o Nginx, em produção, repassam as chamadas. A API e o banco não ficam expostos fora do Docker.
@@ -38,6 +43,7 @@ Erros têm sempre o mesmo formato. Detalhes de erros internos ficam somente no l
 | Tabela | Conteúdo |
 |---|---|
 | `users` | Usuários. A senha é guardada somente como hash |
+| `sessions` | Sessões abertas. Guarda somente o hash do código de acesso |
 | `occurrences` | Ocorrências registradas |
 | `news` | Notícias |
 | `contact_messages` | Mensagens do Fale Conosco |
@@ -67,6 +73,19 @@ já entrou na `main`; crie outra.
 ```bash
 docker compose exec db psql -U safezone
 ```
+
+## Cadastro e login
+
+- A conta tem nome, e-mail e senha. O e-mail não diferencia maiúsculas de minúsculas.
+- A senha tem de 8 a 128 caracteres e é guardada com hash Argon2id.
+- A sessão dura 7 dias e fica em um cookie que o JavaScript da página não consegue ler (`HttpOnly`). Sair da
+  conta apaga a sessão do banco.
+- O login responde da mesma forma se o e-mail não existe ou se a senha está errada.
+- Cadastro e login aceitam 10 tentativas por minuto para cada endereço IP.
+- **Em produção, o cookie só funciona com HTTPS.** A exceção é `localhost`, para testes na própria máquina.
+- Registrar ocorrência não exige conta, e a conta nunca é ligada a uma ocorrência.
+
+Ainda não há recuperação de senha nem confirmação de e-mail, pois dependem de um serviço de envio de e-mail.
 
 ## Variáveis de ambiente
 

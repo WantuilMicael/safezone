@@ -49,3 +49,9 @@
 .login-forgot:hover {
   text-decoration: underline;
 }
+
+.login-hint {
+  margin-top: calc(-1 * var(--space-sm));
+  font-size: 12px;
+  line-height: 16px;
+}
