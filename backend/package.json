@@ -9,6 +9,7 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "contact": "tsx src/scripts/contact.ts",
     "news": "tsx src/scripts/news.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",

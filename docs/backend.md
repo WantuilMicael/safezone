@@ -1,7 +1,6 @@
 # Backend
 
-API em Node.js com TypeScript, Fastify e Prisma, com banco PostgreSQL 18. Somente o
-Fale Conosco ainda não usa a API; isso acontece na próxima parte da etapa 6.
+API em Node.js com TypeScript, Fastify e Prisma, com banco PostgreSQL 18.
 
 ```text
 backend/
@@ -15,7 +14,7 @@ backend/
     database.ts         Cria a conexão com o banco
     plugins/            Acesso ao banco nas rotas e tratamento de erros
     routes/             Rotas da API
-    services/           Regras de senha, sessão, ocorrências e notícias
+    services/           Regras de senha, sessão, ocorrências, notícias e contato
     scripts/            Comandos executados no terminal
     generated/          Cliente do Prisma, gerado automaticamente e não versionado
 ```
@@ -34,6 +33,7 @@ backend/
 | POST | `/api/occurrences` | `201` com os dados públicos da ocorrência registrada |
 | GET | `/api/statistics` | `200` com o ano atual e o total de ocorrências do ano |
 | GET | `/api/news` | `200` com as notícias mais recentes. Aceita `?limit=`, de 1 a 50 |
+| POST | `/api/contact` | `204`, com a mensagem do Fale Conosco guardada |
 
 O navegador acessa a API pelo mesmo endereço do site, no caminho `/api`. O Vite, em desenvolvimento,
 e o Nginx, em produção, repassam as chamadas. A API e o banco não ficam expostos fora do Docker.
@@ -155,6 +155,21 @@ Em produção, use `node dist/scripts/news.js remove` no lugar de `yarn news rem
 
 As três notícias iniciais são incluídas pela migração `add_initial_news`, uma única vez. Se forem alteradas ou
 removidas, não voltam.
+
+## Fale Conosco
+
+As mensagens ficam somente no banco. A API não tem rota para lê-las, e **ninguém é avisado quando chega uma
+mensagem**: é preciso consultar de tempos em tempos.
+
+| Ação | Desenvolvimento | Produção |
+|---|---|---|
+| Ler as 50 mais recentes | `docker compose exec api yarn contact list` | `docker compose -f compose.prod.yaml exec api node dist/scripts/contact.js list` |
+| Remover uma mensagem | `docker compose exec api yarn contact remove <id>` | `docker compose -f compose.prod.yaml exec api node dist/scripts/contact.js remove <id>` |
+
+- A remoção é definitiva. O `id` aparece na listagem.
+- Nome, e-mail, celular e CEP são dados pessoais. O formulário informa que são usados somente para responder.
+- O prazo de guarda ainda não foi definido. Até lá, as mensagens ficam no banco até serem removidas.
+- Cada endereço IP pode enviar 5 mensagens por minuto.
 
 ## Variáveis de ambiente
 
