@@ -43,9 +43,9 @@ export default function Home() {
             <p className='motivation-text text-muted'>
               O policiamento urbano é um instrumento fundamental para
               desenvolvimento de políticas públicas na área de Segurança
-              Pública. O mapeamento da Mancha Criminal, em tempo real, imprime o
-              instante da ocorrência, contextualizando-a e dando visão do
-              comportamento deste evento social para possibilitar sua prevenção.
+              Pública. O mapeamento da Mancha Criminal reúne os registros já
+              analisados, contextualizando-os e dando visão do comportamento
+              deste evento social para possibilitar sua prevenção.
             </p>
           </div>
         </div>

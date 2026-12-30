@@ -21,8 +21,8 @@ export default function Footer() {
             combate ao crime, dando visibilidade a estes eventos sociais não
             observados pelas autoridades de forma mais célere e abrangente.
             Buscamos sempre subsidiar as políticas públicas, garantindo o
-            anonimato dos contribuintes e compartilhando as informações em tempo
-            real.
+            anonimato dos contribuintes e compartilhando as informações depois
+            de analisadas.
           </p>
           <p className='label-sm'>
             © 2024 Safe Zone — Mapeamento Colaborativo de Segurança Pública
