@@ -25,6 +25,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - `docs/backend.md` com a estrutura da API e do banco, e `.env.example` com a senha do banco de produção.
 - Cadastro, login e saída da conta, com sessão em cookie protegido e senha com hash Argon2id.
 - Nome do usuário e botão de sair no cabeçalho.
+- Registro anônimo de ocorrências, com marcação do local em um mapa no formulário.
+- Agrupamento de ocorrências próximas e destaque das áreas de alta incidência no mapa.
 
 ### Alterado
 
@@ -43,6 +45,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Front-end movido da raiz para `frontend/`.
 - Docker Compose passa a executar site, API e banco. A versão de produção exige o arquivo `.env`.
 - Logs de acesso deixam de registrar o IP dos visitantes.
+- Mapa e indicadores usam os registros do banco. As ocorrências de exemplo foram removidas.
 
 ### Corrigido
 

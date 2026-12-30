@@ -1,7 +1,7 @@
 # Backend
 
-API em Node.js com TypeScript, Fastify e Prisma, com banco PostgreSQL 18. Por enquanto, só o
-cadastro e o login usam a API. As demais telas serão ligadas nas próximas partes da etapa 6.
+API em Node.js com TypeScript, Fastify e Prisma, com banco PostgreSQL 18. Notícias e
+Fale Conosco ainda não usam a API; isso acontece nas próximas partes da etapa 6.
 
 ```text
 backend/
@@ -14,7 +14,7 @@ backend/
     config/env.ts       Lê e valida as variáveis de ambiente
     plugins/            Conexão com o banco e tratamento de erros
     routes/             Rotas da API
-    services/           Regras de senha e sessão
+    services/           Regras de senha, sessão e ocorrências
     generated/          Cliente do Prisma, gerado automaticamente e não versionado
 ```
 
@@ -28,6 +28,9 @@ backend/
 | POST | `/api/auth/login` | `200` com o usuário, ou `401` se os dados não conferem |
 | POST | `/api/auth/logout` | `204`, com a sessão encerrada |
 | GET | `/api/auth/me` | `200` com o usuário da sessão, ou `null` se não houver |
+| GET | `/api/occurrences` | `200` com as 500 ocorrências mais recentes, só com dados públicos |
+| POST | `/api/occurrences` | `201` com os dados públicos da ocorrência registrada |
+| GET | `/api/statistics` | `200` com o ano atual e o total de ocorrências do ano |
 
 O navegador acessa a API pelo mesmo endereço do site, no caminho `/api`. O Vite, em desenvolvimento,
 e o Nginx, em produção, repassam as chamadas. A API e o banco não ficam expostos fora do Docker.
@@ -86,6 +89,16 @@ docker compose exec db psql -U safezone
 - Registrar ocorrência não exige conta, e a conta nunca é ligada a uma ocorrência.
 
 Ainda não há recuperação de senha nem confirmação de e-mail, pois dependem de um serviço de envio de e-mail.
+
+## Ocorrências
+
+- Registrar não exige conta. Se a pessoa estiver logada, a API ignora a sessão.
+- O banco guarda endereço, CEP, descrição e o ponto exato marcado no mapa. **Esses dados nunca saem pela API.**
+- São públicos somente: tipo, bairro, município, data e posição arredondada para duas casas decimais, o que
+  desloca o ponto em até cerca de 750 metros.
+- A API aceita somente pontos dentro do retângulo que envolve o estado do Rio de Janeiro.
+- Cada endereço IP pode registrar 5 ocorrências por minuto.
+- Não há moderação: o registro aparece no mapa assim que é enviado.
 
 ## Variáveis de ambiente
 

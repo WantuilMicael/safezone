@@ -8,6 +8,7 @@ import errorHandlerPlugin from './plugins/error-handler.js';
 import prismaPlugin from './plugins/prisma.js';
 import authRoutes from './routes/auth.js';
 import healthRoutes from './routes/health.js';
+import occurrenceRoutes from './routes/occurrences.js';
 
 export async function buildApp() {
   const app = Fastify({
@@ -30,6 +31,7 @@ export async function buildApp() {
 
   await app.register(healthRoutes, { prefix: '/api' });
   await app.register(authRoutes, { prefix: '/api/auth' });
+  await app.register(occurrenceRoutes, { prefix: '/api' });
 
   return app;
 }

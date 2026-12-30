@@ -1,32 +1,78 @@
 import type { Map } from 'leaflet';
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   MdAdd,
   MdOutlineLocationOn,
   MdOutlineMap,
   MdRemove,
 } from 'react-icons/md';
-import { MapContainer, TileLayer } from 'react-leaflet';
+import { MapContainer } from 'react-leaflet';
 
-import { occurrenceFilters, occurrences } from '../../data/occurrences';
+import { useOccurrences } from '../../contexts/occurrences-context';
+import {
+  OCCURRENCE_TYPES,
+  type OccurrenceType,
+} from '../../services/occurrences';
+import { formatTimeAgo } from '../../utils/format';
+import MapTiles from '../MapTiles';
+import { groupByArea } from './areas';
 import OccurrenceMarker from './OccurrenceMarker';
 
-import 'leaflet/dist/leaflet.css';
 import './OccurrenceMap.css';
 
-const ALL = 'Todas';
-const MAP_BOUNDS = occurrences.map(({ position }) => position);
+const FILTERS: { type: OccurrenceType | null; label: string }[] = [
+  { type: null, label: 'Todas' },
+  { type: 'VEHICLE_ROBBERY', label: OCCURRENCE_TYPES.VEHICLE_ROBBERY },
+  { type: 'MASS_ROBBERY', label: OCCURRENCE_TYPES.MASS_ROBBERY },
+];
+
+// São Gonçalo and the neighborhoods around it
+const MAP_BOUNDS: [number, number][] = [
+  [-22.8411, -43.1019],
+  [-22.8731, -43.0138],
+];
 
 export default function OccurrenceMap() {
+  const { occurrences, statistics, hasError } = useOccurrences();
   const [map, setMap] = useState<Map | null>(null);
-  const [filter, setFilter] = useState(ALL);
-  const [selectedId, setSelectedId] = useState(occurrences[0]?.id);
+  const [filter, setFilter] = useState<OccurrenceType | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hasTileError, setHasTileError] = useState(false);
 
-  const visible = occurrences.filter(
-    ({ type }) => filter === ALL || type === filter
+  const areas = useMemo(
+    () =>
+      groupByArea(
+        occurrences.filter(({ type }) => filter === null || type === filter)
+      ),
+    [occurrences, filter]
   );
-  const selected = visible.find(({ id }) => id === selectedId) ?? visible[0];
+  const selected = areas.find(({ id }) => id === selectedId) ?? areas[0];
+  const selectedArea = selected?.id;
+  const message = getMessage();
+
+  // Moves the map only when the area shown in the detail card is out of sight
+  useEffect(() => {
+    if (map && selectedArea) {
+      const [latitude, longitude] = selectedArea.split(',').map(Number);
+      map.panInside([latitude, longitude], { padding: [48, 48] });
+    }
+  }, [map, selectedArea]);
+
+  function getMessage() {
+    if (hasError) {
+      return 'Não foi possível atualizar as ocorrências.';
+    }
+
+    if (hasTileError) {
+      return 'Não foi possível carregar parte do mapa. Verifique sua conexão.';
+    }
+
+    if (statistics && areas.length === 0) {
+      return 'Nenhuma ocorrência registrada.';
+    }
+
+    return null;
+  }
 
   return (
     <div className='occurrence-map card'>
@@ -40,15 +86,15 @@ export default function OccurrenceMap() {
           role='group'
           aria-label='Filtrar ocorrências no mapa'
         >
-          {[ALL, ...occurrenceFilters].map((option) => (
+          {FILTERS.map(({ type, label }) => (
             <button
-              key={option}
+              key={label}
               type='button'
               className='map-filter label-md'
-              aria-pressed={filter === option}
-              onClick={() => setFilter(option)}
+              aria-pressed={filter === type}
+              onClick={() => setFilter(type)}
             >
-              {option}
+              {label}
             </button>
           ))}
         </div>
@@ -63,27 +109,19 @@ export default function OccurrenceMap() {
           scrollWheelZoom={false}
           className='map-leaflet'
         >
-          <TileLayer
-            url='https://tile.openstreetmap.org/{z}/{x}/{y}.png'
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            maxZoom={19}
-            eventHandlers={{
-              loading: () => setHasTileError(false),
-              tileerror: () => setHasTileError(true),
-            }}
-          />
-          {visible.map((occurrence) => (
+          <MapTiles onErrorChange={setHasTileError} />
+          {areas.map((area) => (
             <OccurrenceMarker
-              key={occurrence.id}
-              occurrence={occurrence}
+              key={area.id}
+              area={area}
               onSelect={setSelectedId}
             />
           ))}
         </MapContainer>
 
-        {hasTileError && (
-          <p className='map-error label-md' role='status'>
-            Não foi possível carregar parte do mapa. Verifique sua conexão.
+        {message && (
+          <p className='map-message label-md' role='status'>
+            {message}
           </p>
         )}
 
@@ -95,11 +133,21 @@ export default function OccurrenceMap() {
               aria-hidden
             />
             <div>
-              <p className='title-md'>{selected.location}</p>
-              <p className='label-md text-secondary'>{selected.type}</p>
-              <p className='label-sm text-muted'>
-                {selected.reportedAt} • Registrado anonimamente
+              <p className='title-md'>
+                {selected.latest.neighborhood} — {selected.latest.city}
               </p>
+              <p className='label-md text-secondary'>
+                {OCCURRENCE_TYPES[selected.latest.type]}
+              </p>
+              <p className='label-sm text-muted'>
+                {formatTimeAgo(selected.latest.createdAt)} • Registrado
+                anonimamente
+              </p>
+              {selected.count > 1 && (
+                <p className='label-sm text-muted'>
+                  {selected.count} registros nesta área
+                </p>
+              )}
             </div>
           </div>
         )}

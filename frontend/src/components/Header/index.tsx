@@ -3,7 +3,8 @@ import { MdClose, MdMenu, MdPersonOutline } from 'react-icons/md';
 import { Link, NavLink } from 'react-router-dom';
 
 import { useAuth } from '../../contexts/auth-context';
-import { statistics } from '../../data/statistics';
+import { useOccurrences } from '../../contexts/occurrences-context';
+import { formatNumber } from '../../utils/format';
 import LoginModal from '../LoginModal';
 import UserMenu from '../UserMenu';
 
@@ -18,6 +19,7 @@ const NAV_LINKS = [
 
 export default function Header() {
   const { user, isLoading } = useAuth();
+  const { statistics } = useOccurrences();
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -45,12 +47,14 @@ export default function Header() {
         </nav>
 
         <div className='header-actions'>
-          <div className='header-counter'>
-            <span className='label-md'>Registros em {statistics.year}</span>
-            <span className='header-counter-value mono-sm'>
-              {statistics.totalOccurrences}
-            </span>
-          </div>
+          {statistics && (
+            <div className='header-counter'>
+              <span className='label-md'>Registros em {statistics.year}</span>
+              <span className='header-counter-value mono-sm'>
+                {formatNumber(statistics.totalOccurrences)}
+              </span>
+            </div>
+          )}
           {user && <UserMenu user={user} />}
           {!user && !isLoading && (
             <button

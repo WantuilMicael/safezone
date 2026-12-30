@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { MdOutlineShield } from 'react-icons/md';
 
 import { useAuth } from '../../contexts/auth-context';
-import { ApiError } from '../../services/api';
+import { getErrorMessage } from '../../services/api';
 import Modal from '../Modal';
 
 import './LoginModal.css';
@@ -41,11 +41,7 @@ export default function LoginModal({ onClose }: LoginModalProps) {
       await action();
       onClose();
     } catch (error) {
-      showError(
-        error instanceof ApiError
-          ? error.message
-          : 'Ocorreu um erro inesperado. Tente novamente.'
-      );
+      showError(getErrorMessage(error));
       setIsSending(false);
     }
   };

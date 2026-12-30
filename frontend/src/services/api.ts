@@ -4,6 +4,12 @@ const CONNECTION_ERROR =
 /** Error whose message can be shown to the user. */
 export class ApiError extends Error {}
 
+export function getErrorMessage(error: unknown): string {
+  return error instanceof ApiError
+    ? error.message
+    : 'Ocorreu um erro inesperado. Tente novamente.';
+}
+
 export async function request<T>(
   path: string,
   options: { method?: 'GET' | 'POST'; body?: unknown } = {}
