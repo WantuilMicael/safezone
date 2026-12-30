@@ -20,7 +20,8 @@ async function list(): Promise<string> {
       `Nome: ${toLine(item.name)}`,
       `E-mail: ${toLine(item.email)}`,
       `Celular: ${item.phone ?? '-'}`,
-      `CEP: ${item.zipCode ?? '-'}`,
+      `Cidade: ${toLine(item.city ?? '-')}`,
+      `Estado: ${toLine(item.state ?? '-')}`,
       `Mensagem:\n${toBlock(item.message)}`,
     ].join('\n')
   );
