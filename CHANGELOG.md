@@ -42,7 +42,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Branch de produção renomeada de `master` para `main`.
 - Branch `developer` criada para homologação.
 - `.gitignore` passa a ignorar a pasta `layout/` e todos os arquivos `.env`, exceto o exemplo.
-- README atualizado com o estado atual do projeto e as instruções de configuração.
+- README atualizado com o estado atual do projeto e as instruções de configuração, e com nova imagem da tela inicial.
 - Create React App substituído por Vite, e código convertido para TypeScript.
 - Pastas e componentes reorganizados e com nomes padronizados em inglês.
 - Comando `yarn start` substituído por `yarn dev`.
