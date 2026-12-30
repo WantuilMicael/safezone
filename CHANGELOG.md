@@ -19,6 +19,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Filtros por tipo, detalhes da ocorrência e zoom no mapa.
 - Menu recolhido em telas pequenas.
 - Aviso nos formulários que ainda não enviam dados.
+- API em `backend/`, com Fastify, Prisma e PostgreSQL, e rotas de verificação de saúde.
+- Banco de dados com as tabelas de usuários, ocorrências, notícias e mensagens de contato.
+- Limite de requisições e cabeçalhos de segurança na API.
+- `docs/backend.md` com a estrutura da API e do banco, e `.env.example` com a senha do banco de produção.
 
 ### Alterado
 
@@ -34,6 +38,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Google Maps substituído por Leaflet com OpenStreetMap, que dispensa chave.
 - Fale Conosco pede celular e CEP no lugar de cidade e estado.
 - Fontes servidas pelo próprio site.
+- Front-end movido da raiz para `frontend/`.
+- Docker Compose passa a executar site, API e banco. A versão de produção exige o arquivo `.env`.
+- Logs de acesso deixam de registrar o IP dos visitantes.
 
 ### Corrigido
 
@@ -50,4 +57,4 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - `.env.local` deixa de ser versionado. O arquivo não continha chave válida.
 - Dependências de teste e `web-vitals`, que não eram usadas. Os testes entram na etapa 7.
 - Imagens antigas e sem uso de `public/`.
-- Variável da chave do Google Maps e arquivo `.env.example`, que ficou sem conteúdo.
+- Variável da chave do Google Maps.

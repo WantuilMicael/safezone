@@ -11,6 +11,7 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
 - **React 18** e **TypeScript**, com **Vite**
 - **React Router** para a navegação
 - **Leaflet** com mapas do **OpenStreetMap**
+- **Fastify** e **Prisma** na API, com banco **PostgreSQL**
 - **Yarn** para gerenciar as dependências
 - **Docker** para desenvolvimento e produção, com **Nginx** na versão de produção
 
@@ -18,6 +19,7 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
 
 | Funcionalidade | Situação |
 |---|---|
+| API e banco de dados | Base criada, ainda sem ligação com as telas |
 | Mapa na página inicial | Disponível, com ocorrências de exemplo |
 | Páginas Notícias, Quem Somos e Fale Conosco | Disponíveis, com conteúdo fixo |
 | Registro de ocorrências | Somente a tela, com aviso de indisponível |
@@ -50,6 +52,7 @@ A versão de produção e outros detalhes estão em [docs/docker.md](docs/docker
 ## Documentação
 
 - [Arquitetura](docs/arquitetura.md): estrutura de pastas, rotas e convenções
+- [Backend](docs/backend.md): API, banco de dados e migrações
 - [Docker](docs/docker.md): desenvolvimento e produção em containers
 - [Fluxo de trabalho](docs/fluxo-de-trabalho.md): branches, commits e documentação
 - [Roadmap](docs/roadmap.md): etapas da reestruturação e problemas conhecidos

@@ -1,6 +1,13 @@
-# Arquitetura do front-end
+# Arquitetura
 
-Aplicação React 18 com TypeScript, construída com Vite.
+| Pasta | Conteúdo |
+|---|---|
+| `frontend/` | Aplicação React 18 com TypeScript, construída com Vite |
+| `backend/` | API Fastify com Prisma e PostgreSQL. Veja [backend.md](backend.md) |
+| `docs/` | Documentação |
+
+Cada pasta tem suas próprias dependências. O Docker Compose, na raiz, executa tudo junto.
+O restante deste documento trata do front-end, e os caminhos são relativos a `frontend/`.
 
 ```text
 index.html              Página que carrega a aplicação
@@ -12,7 +19,7 @@ src/
   layouts/MainLayout/   Cabeçalho e rodapé comuns a todas as páginas
   pages/                Uma pasta por página: Home, News, About, Contact
   components/           Componentes usados pelas páginas e layouts
-  data/                Conteúdo fixo, até a API ser criada
+  data/                Conteúdo fixo, até as telas usarem a API
   styles/              Estilos compartilhados
 ```
 
@@ -64,6 +71,6 @@ O componente `OccurrenceMap` usa Leaflet, com imagens do servidor público do Op
 ## Verificações
 
 ```bash
-docker compose run --rm web yarn typecheck
-docker compose run --rm web yarn lint
+docker compose exec web yarn typecheck
+docker compose exec web yarn lint
 ```

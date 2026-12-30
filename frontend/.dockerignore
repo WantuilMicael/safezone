@@ -8,4 +8,4 @@
 !eslint.config.js
 !public/
 !src/
-!docker/nginx.conf
+!nginx.conf
