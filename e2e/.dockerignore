@@ -1,0 +1,6 @@
+# Send only what the image needs
+*
+!package.json
+!yarn.lock
+!playwright.config.ts
+!tests/

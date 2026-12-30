@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [developer, main]
+
+permissions:
+  contents: read
+
+# A new commit cancels the checks of the previous one
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: docker compose -f compose.test.yaml build api-tests
+      - name: Types and lint
+        run: docker compose -f compose.test.yaml run --rm --no-deps api-tests sh -c "yarn typecheck && yarn lint"
+      - name: Tests
+        run: docker compose -f compose.test.yaml run --rm api-tests
+      - name: Migrations match the schema
+        run: docker compose -f compose.test.yaml run --rm api-tests yarn db:check
+
+  web:
+    name: Site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: docker build --target source --tag web ./frontend
+      - name: Types and lint
+        run: docker run --rm web sh -c "yarn typecheck && yarn lint"
+
+  e2e:
+    name: Browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: docker compose -f compose.test.yaml build web api migrate e2e
+      - name: Tests
+        run: docker compose -f compose.test.yaml run --rm e2e
+      - name: Server logs
+        if: failure()
+        run: docker compose -f compose.test.yaml logs api web
+      - name: Save screenshots and traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: e2e/test-results
+          retention-days: 7

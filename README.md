@@ -55,6 +55,7 @@ A versão de produção e outros detalhes estão em [docs/docker.md](docs/docker
 - [Arquitetura](docs/arquitetura.md): estrutura de pastas, rotas e convenções
 - [Backend](docs/backend.md): API, banco de dados e migrações
 - [Docker](docs/docker.md): desenvolvimento e produção em containers
+- [Testes](docs/testes.md): testes e verificação automática no GitHub
 - [Fluxo de trabalho](docs/fluxo-de-trabalho.md): branches, commits e documentação
 - [Roadmap](docs/roadmap.md): etapas da reestruturação e problemas conhecidos
 - [Changelog](CHANGELOG.md): histórico de mudanças

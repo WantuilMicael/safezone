@@ -9,9 +9,10 @@ COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile
 
 FROM deps AS source
-COPY tsconfig.json eslint.config.js prisma.config.ts ./
+COPY tsconfig.json tsconfig.build.json eslint.config.js prisma.config.ts vitest.config.ts ./
 COPY prisma ./prisma
 COPY src ./src
+COPY tests ./tests
 
 # Development server with hot reload
 FROM source AS dev
@@ -22,6 +23,11 @@ CMD ["sh", "-c", "yarn db:generate && yarn db:deploy && exec yarn dev"]
 FROM source AS migrate
 USER node
 CMD ["yarn", "db:deploy"]
+
+# Runs the tests against the database in compose.test.yaml
+FROM source AS test
+RUN yarn db:generate
+CMD ["sh", "-c", "yarn db:deploy && yarn test"]
 
 FROM source AS build
 RUN yarn build
