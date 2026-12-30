@@ -8,6 +8,7 @@ import errorHandlerPlugin from './plugins/error-handler.js';
 import prismaPlugin from './plugins/prisma.js';
 import authRoutes from './routes/auth.js';
 import healthRoutes from './routes/health.js';
+import newsRoutes from './routes/news.js';
 import occurrenceRoutes from './routes/occurrences.js';
 
 export async function buildApp() {
@@ -32,6 +33,7 @@ export async function buildApp() {
   await app.register(healthRoutes, { prefix: '/api' });
   await app.register(authRoutes, { prefix: '/api/auth' });
   await app.register(occurrenceRoutes, { prefix: '/api' });
+  await app.register(newsRoutes, { prefix: '/api' });
 
   return app;
 }

@@ -1,8 +1,7 @@
-import { PrismaPg } from '@prisma/adapter-pg';
 import fp from 'fastify-plugin';
 
-import { env } from '../config/env.js';
-import { PrismaClient } from '../generated/prisma/client.js';
+import { createPrismaClient } from '../database.js';
+import type { PrismaClient } from '../generated/prisma/client.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -11,11 +10,7 @@ declare module 'fastify' {
 }
 
 export default fp(async (app) => {
-  const adapter = new PrismaPg({
-    connectionString: env.databaseUrl,
-    connectionTimeoutMillis: 5000,
-  });
-  const prisma = new PrismaClient({ adapter });
+  const prisma = createPrismaClient();
 
   app.decorate('prisma', prisma);
   app.addHook('onClose', async () => {

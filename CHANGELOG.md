@@ -27,6 +27,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Nome do usuário e botão de sair no cabeçalho.
 - Registro anônimo de ocorrências, com marcação do local em um mapa no formulário.
 - Agrupamento de ocorrências próximas e destaque das áreas de alta incidência no mapa.
+- Comando para publicar, corrigir e remover notícias.
 
 ### Alterado
 
@@ -46,6 +47,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Docker Compose passa a executar site, API e banco. A versão de produção exige o arquivo `.env`.
 - Logs de acesso deixam de registrar o IP dos visitantes.
 - Mapa e indicadores usam os registros do banco. As ocorrências de exemplo foram removidas.
+- Notícias passam a vir do banco, e a mais recente ganha destaque.
 
 ### Corrigido
 
