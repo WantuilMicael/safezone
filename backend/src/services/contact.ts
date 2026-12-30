@@ -4,7 +4,8 @@ export interface NewContactMessage {
   name: string;
   email: string;
   phone?: string;
-  zipCode?: string;
+  city?: string;
+  state?: string;
   message: string;
 }
 
@@ -17,7 +18,8 @@ export async function createContactMessage(
       name: data.name.trim(),
       email: data.email,
       phone: data.phone?.replace(/\D/g, '') || null,
-      zipCode: data.zipCode?.replace('-', '') || null,
+      city: data.city?.trim() || null,
+      state: data.state?.trim() || null,
       message: data.message.trim(),
     },
   });

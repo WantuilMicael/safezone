@@ -29,7 +29,8 @@ export default function Contact() {
         name: read('name'),
         email: read('email'),
         phone: read('phone') || undefined,
-        zipCode: read('zipCode') || undefined,
+        city: read('city') || undefined,
+        state: read('state') || undefined,
         message: read('message'),
       });
       form.reset();
@@ -78,30 +79,37 @@ export default function Contact() {
               required
             />
           </label>
+          <label className='field label-md'>
+            Celular
+            <input
+              type='tel'
+              name='phone'
+              className='mono-sm'
+              autoComplete='tel-national'
+              placeholder='(21) 99999-9999'
+              pattern='\(?[0-9]{2}\)? ?[0-9]{4,5}-?[0-9]{4}'
+              title='Informe o DDD e o número'
+            />
+          </label>
           <div className='form-row'>
             <label className='field label-md'>
-              Celular
+              Cidade
               <input
-                type='tel'
-                name='phone'
-                className='mono-sm'
-                autoComplete='tel-national'
-                placeholder='(21) 99999-9999'
-                pattern='\(?[0-9]{2}\)? ?[0-9]{4,5}-?[0-9]{4}'
-                title='Informe o DDD e o número'
+                type='text'
+                name='city'
+                autoComplete='address-level2'
+                placeholder='São Gonçalo'
+                maxLength={120}
               />
             </label>
             <label className='field label-md'>
-              CEP
+              Estado
               <input
                 type='text'
-                name='zipCode'
-                className='mono-sm'
-                inputMode='numeric'
-                autoComplete='postal-code'
-                placeholder='24445-670'
-                pattern='[0-9]{5}-?[0-9]{3}'
-                title='Informe os 8 números do CEP'
+                name='state'
+                autoComplete='address-level1'
+                placeholder='Rio de Janeiro'
+                maxLength={60}
               />
             </label>
           </div>

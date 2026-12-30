@@ -99,7 +99,8 @@ model ContactMessage {
   name      String   @db.VarChar(120)
   email     String   @db.VarChar(254)
   phone     String?  @db.VarChar(20)
-  zipCode   String?  @map("zip_code") @db.Char(8)
+  city      String?  @db.VarChar(120)
+  state     String?  @db.VarChar(60)
   message   String   @db.VarChar(5000)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
 

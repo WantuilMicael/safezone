@@ -49,7 +49,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Idioma e descrição da página, e nome e ícones do `manifest.json`, corrigidos.
 - Telas e janelas refeitas conforme o novo layout, adaptadas a celular e tablet.
 - Google Maps substituído por Leaflet com OpenStreetMap, que dispensa chave.
-- Fale Conosco pede celular e CEP no lugar de cidade e estado.
+- Fale Conosco pede também o celular.
 - Fontes servidas pelo próprio site.
 - Front-end movido da raiz para `frontend/`.
 - Docker Compose passa a executar site, API e banco. A versão de produção exige o arquivo `.env`.

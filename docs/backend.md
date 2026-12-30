@@ -215,7 +215,8 @@ mensagem**: é preciso consultar de tempos em tempos.
 | Remover uma mensagem | `docker compose exec api yarn contact remove <id>` | `docker compose -f compose.prod.yaml exec api node dist/scripts/contact.js remove <id>` |
 
 - A remoção é definitiva. O `id` aparece na listagem.
-- Nome, e-mail, celular e CEP são dados pessoais. O formulário informa que são usados somente para responder.
+- Celular, cidade e estado são opcionais.
+- Nome, e-mail, celular, cidade e estado são dados pessoais. O formulário informa que são usados somente para responder.
 - O prazo de guarda ainda não foi definido. Até lá, as mensagens ficam no banco até serem removidas.
 - Cada endereço IP pode enviar 5 mensagens por minuto.
 
