@@ -18,6 +18,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 7 | `test/ci-quality` | Testes integrados e CI | Concluída |
 | 8 | `feat/occurrence-moderation` | Aprovação das ocorrências antes da publicação, por comando | Concluída |
 | 8 | `feat/moderation-page` | Tela restrita para moderadores | Concluída |
+| 10 | `feat/password-visibility` | Botão para mostrar e ocultar a senha | Em homologação |
 
 ## Problemas conhecidos
 
