@@ -1,0 +1,78 @@
+# Automated tests. The database is temporary and stays in memory
+name: safezone-test
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: safezone
+      POSTGRES_PASSWORD: safezone
+      POSTGRES_DB: safezone
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U safezone -d safezone"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  # The database "safezone_test" is created by the migrations
+  api-tests:
+    build:
+      context: ./backend
+      target: test
+    environment:
+      DATABASE_URL: postgresql://safezone:safezone@db:5432/safezone_test
+      LOG_LEVEL: silent
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Production version of the site, used by the browser tests
+  migrate:
+    build:
+      context: ./backend
+      target: migrate
+    environment: &api-environment
+      DATABASE_URL: postgresql://safezone:safezone@db:5432/safezone
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ./backend
+      target: prod
+    init: true
+    environment: *api-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3333/api/health/ready"]
+      interval: 1s
+      timeout: 6s
+      retries: 30
+
+  web:
+    build:
+      context: ./frontend
+      target: prod
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  e2e:
+    build: ./e2e
+    # The session cookie needs HTTPS or localhost
+    network_mode: service:web
+    volumes:
+      - ./e2e/test-results:/app/test-results
+    depends_on:
+      web:
+        condition: service_healthy

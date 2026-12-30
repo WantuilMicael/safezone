@@ -3,8 +3,11 @@
 !package.json
 !yarn.lock
 !tsconfig.json
+!tsconfig.build.json
+!vitest.config.ts
 !eslint.config.js
 !prisma.config.ts
 !prisma/
 !src/
+!tests/
 src/generated/

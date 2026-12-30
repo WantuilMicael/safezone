@@ -4,6 +4,7 @@
 |---|---|
 | `frontend/` | Aplicação React 18 com TypeScript, construída com Vite |
 | `backend/` | API Fastify com Prisma e PostgreSQL. Veja [backend.md](backend.md) |
+| `e2e/` | Testes das telas. Veja [testes.md](testes.md) |
 | `docs/` | Documentação |
 
 Cada pasta tem suas próprias dependências. O Docker Compose, na raiz, executa tudo junto.

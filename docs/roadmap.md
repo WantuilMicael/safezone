@@ -15,7 +15,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 6 | `feat/occurrences` | Registro de ocorrências, mapa e indicadores | Concluída |
 | 6 | `feat/news` | Notícias vindas da API | Concluída |
 | 6 | `feat/contact` | Envio do Fale Conosco | Concluída |
-| 7 | `test/ci-quality` | Testes integrados e CI | Pendente |
+| 7 | `test/ci-quality` | Testes integrados e CI | Concluída |
 
 ## Problemas conhecidos
 
