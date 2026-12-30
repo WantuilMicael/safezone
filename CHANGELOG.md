@@ -28,6 +28,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Registro anônimo de ocorrências, com marcação do local em um mapa no formulário.
 - Agrupamento de ocorrências próximas e destaque das áreas de alta incidência no mapa.
 - Comando para publicar, corrigir e remover notícias.
+- Envio de mensagens pelo Fale Conosco, e comando para ler e remover.
 
 ### Alterado
 

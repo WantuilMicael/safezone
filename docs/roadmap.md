@@ -14,12 +14,13 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 6 | `feat/auth` | Cadastro e login | Concluída |
 | 6 | `feat/occurrences` | Registro de ocorrências, mapa e indicadores | Concluída |
 | 6 | `feat/news` | Notícias vindas da API | Concluída |
-| 6 | `feat/contact` | Envio do Fale Conosco | Pendente |
+| 6 | `feat/contact` | Envio do Fale Conosco | Em homologação |
 | 7 | `test/ci-quality` | Testes integrados e CI | Pendente |
 
 ## Problemas conhecidos
 
-- Recuperação de senha e Fale Conosco ainda não enviam dados. As telas avisam o usuário.
+- A recuperação de senha ainda não está disponível. A tela avisa o usuário.
+- Ninguém é avisado quando chega uma mensagem do Fale Conosco, e falta definir por quanto tempo guardá-las.
 - Os registros de ocorrência são publicados sem moderação. O bairro e o município são texto livre e aparecem no mapa.
 - Os textos e as imagens das notícias iniciais vieram do layout e não foram verificados. Devem ser conferidos antes da publicação.
 - Endereços inexistentes mostram uma página sem conteúdo.
@@ -31,4 +32,5 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 - API com Fastify, acesso ao banco com Prisma, e código separado em `frontend/` e `backend/`.
 - O local da ocorrência é marcado em um mapa no formulário, campo que não existe no layout. O público vê somente uma posição aproximada.
 - Notícias publicadas por comando, pois o layout não tem área administrativa.
+- Mensagens do Fale Conosco guardadas no banco e lidas por comando.
 - Área de alta incidência: 3 ou mais registros na mesma área.

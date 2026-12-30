@@ -19,13 +19,13 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
 
 | Funcionalidade | Situação |
 |---|---|
-| API e banco de dados | Usados por todas as telas, exceto o Fale Conosco |
+| API e banco de dados | Usados pelo login, ocorrências, notícias e Fale Conosco |
 | Mapa e indicadores na página inicial | Funcionando, com os registros do banco |
 | Notícias | Funcionando. A publicação é feita [por comando](docs/backend.md#notícias) |
-| Páginas Quem Somos e Fale Conosco | Disponíveis, com conteúdo fixo |
+| Página Quem Somos | Disponível, com conteúdo fixo |
 | Registro de ocorrências | Funcionando, sem exigir login |
 | Login e cadastro | Funcionando, exceto a recuperação de senha |
-| Envio de mensagem pelo Fale Conosco | Somente a tela, com aviso de indisponível |
+| Envio de mensagem pelo Fale Conosco | Funcionando. A leitura é feita [por comando](docs/backend.md#fale-conosco) |
 
 ## Pré-requisitos
 
