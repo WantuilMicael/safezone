@@ -7,7 +7,6 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ### Adicionado
 
-- `CLAUDE.md` com o contexto e as regras de trabalho do projeto.
 - `docs/fluxo-de-trabalho.md` com o fluxo de branches, commits e documentação.
 - `docs/roadmap.md` com as etapas da reestruturação.
 - Este changelog.

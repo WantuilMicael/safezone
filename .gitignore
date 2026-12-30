@@ -18,6 +18,9 @@ backend/src/generated/
 .env.*
 !.env.example
 
+# working rules, kept only on the local machine
+/CLAUDE.md
+
 # design reference, kept only on the local machine
 /layout/
 
