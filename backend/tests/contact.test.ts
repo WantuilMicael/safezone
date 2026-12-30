@@ -11,7 +11,8 @@ const MESSAGE = {
   name: 'Ana Teste',
   email: 'ana@example.com',
   phone: '(21) 99999-1234',
-  zipCode: '24445-670',
+  city: 'São Gonçalo',
+  state: 'Rio de Janeiro',
   message: 'Mensagem de teste',
 };
 
@@ -40,7 +41,6 @@ it('stores, lists and removes a message', async () => {
   expect(messages[0]).toMatchObject({
     ...MESSAGE,
     phone: '21999991234',
-    zipCode: '24445670',
   });
 
   const id = messages[0]?.id ?? '';
@@ -48,9 +48,12 @@ it('stores, lists and removes a message', async () => {
   expect(await removeContactMessage(app.prisma, id)).toBe(false);
 });
 
-it('accepts a message without phone and zip code', async () => {
-  const response = await submit({ phone: undefined, zipCode: undefined });
+it('accepts a message without phone, city and state', async () => {
+  const response = await submit({ phone: undefined, city: ' ', state: '' });
   expect(response.statusCode).toBe(204);
+
+  const { messages } = await listContactMessages(app.prisma, 1);
+  expect(messages[0]).toMatchObject({ phone: null, city: null, state: null });
 });
 
 it('does not expose the messages', async () => {
@@ -62,6 +65,8 @@ it.each([
   ['blank name', { name: ' ' }],
   ['invalid email', { email: 'ana' }],
   ['invalid phone', { phone: '999' }],
+  ['long city', { city: 'a'.repeat(121) }],
+  ['long state', { state: 'a'.repeat(61) }],
   ['blank message', { message: '\n' }],
 ])('rejects %s', async (_case, change) => {
   expect((await submit(change)).statusCode).toBe(400);

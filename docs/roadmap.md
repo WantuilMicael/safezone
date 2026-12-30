@@ -20,6 +20,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 8 | `feat/moderation-page` | Tela restrita para moderadores | Concluída |
 | 9 | `feat/emergency-contacts` | Contatos das forças policiais na página inicial | Concluída |
 | 10 | `feat/password-visibility` | Botão para mostrar e ocultar a senha | Concluída |
+| 11 | `feat/contact-city-state` | Cidade e estado no lugar do CEP no Fale Conosco | Concluída |
 
 ## Problemas conhecidos
 
@@ -36,6 +37,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 - API com Fastify, acesso ao banco com Prisma, e código separado em `frontend/` e `backend/`.
 - O local da ocorrência é marcado em um mapa no formulário, campo que não existe no layout. O público vê somente uma posição aproximada.
 - Notícias publicadas por comando, pois o layout não tem área administrativa.
+- Fale Conosco pede cidade e estado no lugar do CEP, que está no layout.
 - Mensagens do Fale Conosco guardadas no banco e lidas por comando.
 - Ocorrências publicadas somente depois da aprovação de um moderador. Por isso, o mapa deixou de ser apresentado como "em tempo real".
 - A tela de moderação não existe no layout e segue as cores, fontes e componentes dele. A permissão de moderador é dada por comando.
