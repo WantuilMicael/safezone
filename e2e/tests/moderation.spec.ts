@@ -37,7 +37,7 @@ test('publishes an occurrence only while it is approved', async ({ page }) => {
   // Account created by compose.test.yaml
   await header.getByRole('button', { name: 'Entrar' }).click();
   await dialog.getByLabel('Usuário ou E-mail').fill('moderador@example.com');
-  await dialog.getByLabel('Senha').fill('senha-de-teste');
+  await dialog.getByLabel('Senha', { exact: true }).fill('senha-de-teste');
   await dialog.locator('[type=submit]').click();
   await expect(link).toBeVisible();
   await expect(item).toContainText('Barreto — São Gonçalo');

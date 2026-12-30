@@ -35,6 +35,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Moderação: ocorrências só aparecem no mapa e nos indicadores depois de aprovadas, com comandos para aprovar e recusar.
 - Página de moderação, restrita a moderadores, e comando para dar e retirar essa permissão.
 - Contatos de emergência das forças policiais do Rio de Janeiro na página inicial.
+- Botão para mostrar e ocultar a senha nos campos de login e cadastro.
 
 ### Alterado
 
