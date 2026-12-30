@@ -12,7 +12,7 @@ backend/
     app.ts              Monta a aplicação: plugins e rotas
     config/env.ts       Lê e valida as variáveis de ambiente
     database.ts         Cria a conexão com o banco
-    plugins/            Acesso ao banco nas rotas e tratamento de erros
+    plugins/            Acesso ao banco nas rotas, tratamento de erros e recusa do caractere nulo
     routes/             Rotas da API
     services/           Regras de senha, sessão, moderadores, ocorrências, notícias e contato
     scripts/            Comandos executados no terminal
@@ -146,7 +146,8 @@ Em produção, troque `docker compose exec api yarn occurrences` por
 
 - O moderador vê tipo, descrição, bairro, município, data e posição aproximada. Endereço, CEP e ponto exato
   continuam ocultos.
-- As rotas de moderação têm limite próprio, de 300 chamadas por minuto para cada endereço IP.
+- As rotas de moderação têm limite próprio, de 300 chamadas por minuto para cada endereço IP. As
+  recusadas por falta de permissão também contam.
 - A decisão pode ser mudada: basta aprovar uma recusada ou recusar uma aprovada.
 - Recusar não apaga o registro. O prazo de guarda das recusadas ainda não foi definido.
 - O bairro e o município aparecem no mapa como foram escritos. Confira-os antes de aprovar.
@@ -232,9 +233,10 @@ O Docker Compose já define as variáveis necessárias.
 
 ## Segurança e privacidade
 
-- Limite de 100 requisições por minuto para cada endereço IP.
-- Cabeçalhos de segurança pelo `@fastify/helmet`.
-- Os logs de acesso da API e do Nginx não registram o endereço IP dos visitantes.
+- Limite de 100 requisições por minuto para cada endereço IP. Somente `/api/health` não conta.
+- Textos com o caractere nulo, que o PostgreSQL não aceita, são recusados com `400`.
+- Cabeçalhos de segurança pelo `@fastify/helmet`. Os das páginas estão em [docker.md](docker.md#cabeçalhos-de-segurança).
+- Os logs da API e do Nginx não registram o endereço IP dos visitantes.
 - Em produção, a API roda com um usuário sem privilégios.
 
 ## Versão do Prisma

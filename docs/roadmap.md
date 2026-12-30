@@ -21,6 +21,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 9 | `feat/emergency-contacts` | Contatos das forças policiais na página inicial | Concluída |
 | 10 | `feat/password-visibility` | Botão para mostrar e ocultar a senha | Concluída |
 | 11 | `feat/contact-city-state` | Cidade e estado no lugar do CEP no Fale Conosco | Concluída |
+| 12 | `fix/security-review` | Revisão de erros e segurança | Concluída |
 
 ## Problemas conhecidos
 
@@ -28,7 +29,6 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 - Ninguém é avisado quando chega uma mensagem do Fale Conosco, e falta definir por quanto tempo guardá-las.
 - Ninguém é avisado quando chega uma ocorrência para analisar, e falta definir por quanto tempo guardar as recusadas.
 - Os textos e as imagens das notícias iniciais vieram do layout e não foram verificados. Devem ser conferidos antes da publicação.
-- Endereços inexistentes mostram uma página sem conteúdo.
 
 ## Decisões tomadas
 

@@ -18,7 +18,7 @@ src/
   App.tsx               Componente raiz
   routes/               Rotas da aplicação
   layouts/MainLayout/   Cabeçalho e rodapé comuns a todas as páginas
-  pages/                Uma pasta por página: Home, News, About, Contact, Moderation
+  pages/                Uma pasta por página: Home, News, About, Contact, Moderation, NotFound
   components/           Componentes usados pelas páginas e layouts
   contexts/             Dados compartilhados entre telas, como o usuário logado e as ocorrências
   hooks/                Busca de dados usada por mais de uma página
@@ -50,6 +50,7 @@ src/
 | `/quemsomos` | `About` |
 | `/faleconosco` | `Contact` |
 | `/moderacao` | `Moderation`, com conteúdo somente para moderadores |
+| Qualquer outro | `NotFound` |
 
 ## Imagens do mapa
 
