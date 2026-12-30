@@ -23,6 +23,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 11 | `feat/contact-city-state` | Cidade e estado no lugar do CEP no Fale Conosco | Concluída |
 | 12 | `fix/security-review` | Revisão de erros e segurança | Concluída |
 | 13 | `fix/real-time-texts` | Textos de acordo com a moderação, sem prometer tempo real | Concluída |
+| 14 | `docs/home-screenshot` | Nova imagem da tela inicial no README | Em homologação |
 
 ## Problemas conhecidos
 

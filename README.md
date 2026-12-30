@@ -4,6 +4,8 @@ Aplicação web para registrar e visualizar manchas criminais em uma interface i
 
 ![Tela inicial do SafeZone](docs/images/home.webp)
 
+*As ocorrências da imagem são exemplos, não registros reais.*
+
 > **Em reestruturação.** O projeto está sendo transformado em uma aplicação full stack. Acompanhe as etapas no [roadmap](docs/roadmap.md).
 
 ## Tecnologias
