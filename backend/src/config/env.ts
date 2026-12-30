@@ -23,5 +23,6 @@ function readPort(name: string, defaultValue: number): number {
 export const env = {
   databaseUrl: readRequired('DATABASE_URL'),
   port: readPort('PORT', 3333),
+  isProduction: process.env.NODE_ENV === 'production',
   logLevel: process.env.LOG_LEVEL || 'info',
 };

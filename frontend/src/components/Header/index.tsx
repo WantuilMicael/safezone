@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { MdClose, MdMenu, MdPersonOutline } from 'react-icons/md';
 import { Link, NavLink } from 'react-router-dom';
 
+import { useAuth } from '../../contexts/auth-context';
 import { statistics } from '../../data/statistics';
 import LoginModal from '../LoginModal';
+import UserMenu from '../UserMenu';
 
 import './Header.css';
 
@@ -15,6 +17,7 @@ const NAV_LINKS = [
 ];
 
 export default function Header() {
+  const { user, isLoading } = useAuth();
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -48,14 +51,17 @@ export default function Header() {
               {statistics.totalOccurrences}
             </span>
           </div>
-          <button
-            type='button'
-            className='button label-lg'
-            onClick={() => setIsLoginOpen(true)}
-          >
-            <MdPersonOutline size={16} aria-hidden />
-            Entrar
-          </button>
+          {user && <UserMenu user={user} />}
+          {!user && !isLoading && (
+            <button
+              type='button'
+              className='button label-lg'
+              onClick={() => setIsLoginOpen(true)}
+            >
+              <MdPersonOutline size={16} aria-hidden />
+              Entrar
+            </button>
+          )}
           <button
             type='button'
             className='header-menu-button'

@@ -145,3 +145,13 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.form-notice--error {
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
