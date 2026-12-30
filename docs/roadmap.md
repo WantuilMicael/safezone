@@ -22,6 +22,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 10 | `feat/password-visibility` | Botão para mostrar e ocultar a senha | Concluída |
 | 11 | `feat/contact-city-state` | Cidade e estado no lugar do CEP no Fale Conosco | Concluída |
 | 12 | `fix/security-review` | Revisão de erros e segurança | Concluída |
+| 13 | `fix/real-time-texts` | Textos de acordo com a moderação, sem prometer tempo real | Em homologação |
 
 ## Problemas conhecidos
 
@@ -39,7 +40,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 - Notícias publicadas por comando, pois o layout não tem área administrativa.
 - Fale Conosco pede cidade e estado no lugar do CEP, que está no layout.
 - Mensagens do Fale Conosco guardadas no banco e lidas por comando.
-- Ocorrências publicadas somente depois da aprovação de um moderador. Por isso, o mapa deixou de ser apresentado como "em tempo real".
+- Ocorrências publicadas somente depois da aprovação de um moderador. Por isso, o site deixou de prometer informações "em tempo real", texto que está no layout.
 - A tela de moderação não existe no layout e segue as cores, fontes e componentes dele. A permissão de moderador é dada por comando.
 - Contatos de emergência na página inicial, seção que não existe no layout. Conferidos em 30/12/2026:
   - 197 e Delegacia Online: [site da Polícia Civil](https://www.policiacivil.rj.gov.br/), que também indica o endereço do site da Polícia Militar.

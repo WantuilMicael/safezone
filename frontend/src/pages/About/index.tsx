@@ -16,8 +16,8 @@ const PILLARS = [
   {
     icon: MdSchedule,
     color: 'text-secondary',
-    title: 'Visibilidade em Tempo Real',
-    text: 'Ocorrências contextualizadas no instante em que acontecem para orientar trajetos.',
+    title: 'Publicação Após Análise',
+    text: 'Ocorrências analisadas antes de aparecerem no mapa, para orientar trajetos.',
   },
   {
     icon: MdOutlinePolicy,
