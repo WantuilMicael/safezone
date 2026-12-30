@@ -29,6 +29,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Agrupamento de ocorrências próximas e destaque das áreas de alta incidência no mapa.
 - Comando para publicar, corrigir e remover notícias.
 - Envio de mensagens pelo Fale Conosco, e comando para ler e remover.
+- Testes automatizados da API e das telas, com ambiente próprio em `compose.test.yaml`.
+- Verificação automática de tipos, lint e testes a cada pull request.
+- `docs/testes.md` com as instruções de uso.
 
 ### Alterado
 

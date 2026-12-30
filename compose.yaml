@@ -27,6 +27,7 @@ services:
       CHOKIDAR_USEPOLLING: "true"
     volumes:
       - ./backend/src:/app/src
+      - ./backend/tests:/app/tests
       - ./backend/prisma:/app/prisma
     depends_on:
       db:

@@ -21,7 +21,7 @@ Exemplos: `feat/new-layout`, `fix/map-loading`, `docs/setup-guide`.
    ```
 
 2. Implementar a mudança e atualizar a documentação na mesma branch.
-3. Abrir um pull request da branch para `developer` e homologar.
+3. Abrir um pull request da branch para `developer`, conferir a [verificação automática](testes.md) e homologar.
 4. Depois de aprovada, abrir um pull request da **mesma branch** para `main`.
 
 A branch da modificação só deve ser apagada depois de entrar na `main`.
