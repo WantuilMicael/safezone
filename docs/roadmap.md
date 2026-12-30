@@ -22,7 +22,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 10 | `feat/password-visibility` | Botão para mostrar e ocultar a senha | Concluída |
 | 11 | `feat/contact-city-state` | Cidade e estado no lugar do CEP no Fale Conosco | Concluída |
 | 12 | `fix/security-review` | Revisão de erros e segurança | Concluída |
-| 13 | `fix/real-time-texts` | Textos de acordo com a moderação, sem prometer tempo real | Em homologação |
+| 13 | `fix/real-time-texts` | Textos de acordo com a moderação, sem prometer tempo real | Concluída |
 
 ## Problemas conhecidos
 
