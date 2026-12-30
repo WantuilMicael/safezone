@@ -140,3 +140,20 @@
     display: flex;
   }
 }
+
+/* Moderators have one more link in the navigation */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .header--moderator .header-content {
+    gap: var(--space-md);
+  }
+
+  .header--moderator .header-link {
+    padding: 8px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .header--moderator .header-counter {
+    display: none;
+  }
+}

@@ -67,6 +67,24 @@ services:
       timeout: 3s
       retries: 30
 
+  # Account used by the moderation test
+  moderator:
+    build:
+      context: ./backend
+      target: prod
+    environment: *api-environment
+    command:
+      - sh
+      - -c
+      - >-
+        wget -q -O /dev/null --header 'Content-Type: application/json'
+        --post-data '{"name":"Moderador Teste","email":"moderador@example.com","password":"senha-de-teste"}'
+        http://api:3333/api/auth/register;
+        node dist/scripts/moderators.js add moderador@example.com
+    depends_on:
+      api:
+        condition: service_healthy
+
   e2e:
     build: ./e2e
     # The session cookie needs HTTPS or localhost
@@ -76,3 +94,5 @@ services:
     depends_on:
       web:
         condition: service_healthy
+      moderator:
+        condition: service_completed_successfully

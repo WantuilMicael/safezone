@@ -33,6 +33,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Verificação automática de tipos, lint e testes a cada pull request.
 - `docs/testes.md` com as instruções de uso.
 - Moderação: ocorrências só aparecem no mapa e nos indicadores depois de aprovadas, com comandos para aprovar e recusar.
+- Página de moderação, restrita a moderadores, e comando para dar e retirar essa permissão.
 
 ### Alterado
 

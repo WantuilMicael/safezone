@@ -17,7 +17,7 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 | 6 | `feat/contact` | Envio do Fale Conosco | Concluída |
 | 7 | `test/ci-quality` | Testes integrados e CI | Concluída |
 | 8 | `feat/occurrence-moderation` | Aprovação das ocorrências antes da publicação, por comando | Concluída |
-| 8 | `feat/moderation-page` | Tela restrita para moderadores | Pendente |
+| 8 | `feat/moderation-page` | Tela restrita para moderadores | Concluída |
 
 ## Problemas conhecidos
 
@@ -36,4 +36,5 @@ layout, API em Node.js com TypeScript, PostgreSQL e execução em Docker.
 - Notícias publicadas por comando, pois o layout não tem área administrativa.
 - Mensagens do Fale Conosco guardadas no banco e lidas por comando.
 - Ocorrências publicadas somente depois da aprovação de um moderador. Por isso, o mapa deixou de ser apresentado como "em tempo real".
+- A tela de moderação não existe no layout e segue as cores, fontes e componentes dele. A permissão de moderador é dada por comando.
 - Área de alta incidência: 3 ou mais registros na mesma área.

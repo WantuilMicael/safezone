@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 
 import type { PrismaClient } from '../generated/prisma/client.js';
 
+export const SESSION_COOKIE = 'safezone_session';
 export const SESSION_DURATION_SECONDS = 7 * 24 * 60 * 60;
 
 function hashToken(token: string): string {
@@ -32,7 +33,9 @@ export async function createSession(
 export async function findSessionUser(prisma: PrismaClient, token: string) {
   const session = await prisma.session.findUnique({
     where: { tokenHash: hashToken(token), expiresAt: { gt: new Date() } },
-    select: { user: { select: { name: true, email: true } } },
+    select: {
+      user: { select: { name: true, email: true, isModerator: true } },
+    },
   });
 
   return session?.user ?? null;

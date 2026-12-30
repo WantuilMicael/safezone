@@ -119,13 +119,18 @@ export async function listForModeration(
   };
 }
 
+/**
+ * With currentStatus, changes only an occurrence still in that status, so that
+ * a moderator does not undo the decision of another by accident.
+ */
 export async function setOccurrenceStatus(
   prisma: PrismaClient,
   id: string,
-  status: 'APPROVED' | 'REJECTED'
+  status: 'APPROVED' | 'REJECTED',
+  currentStatus?: OccurrenceStatus
 ): Promise<boolean> {
   const { count } = await prisma.occurrence.updateMany({
-    where: { id },
+    where: { id, status: currentStatus },
     data: { status },
   });
   return count > 0;

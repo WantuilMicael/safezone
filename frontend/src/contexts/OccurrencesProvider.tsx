@@ -62,8 +62,8 @@ export default function OccurrencesProvider({
   }, [refresh]);
 
   const value = useMemo(
-    () => ({ occurrences, statistics, hasError }),
-    [occurrences, statistics, hasError]
+    () => ({ occurrences, statistics, hasError, refresh }),
+    [occurrences, statistics, hasError, refresh]
   );
 
   return (

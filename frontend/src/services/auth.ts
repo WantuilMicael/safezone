@@ -3,6 +3,7 @@ import { request } from './api';
 export interface User {
   name: string;
   email: string;
+  isModerator: boolean;
 }
 
 export interface Credentials {

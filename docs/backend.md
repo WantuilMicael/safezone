@@ -14,7 +14,7 @@ backend/
     database.ts         Cria a conexão com o banco
     plugins/            Acesso ao banco nas rotas e tratamento de erros
     routes/             Rotas da API
-    services/           Regras de senha, sessão, ocorrências, notícias e contato
+    services/           Regras de senha, sessão, moderadores, ocorrências, notícias e contato
     scripts/            Comandos executados no terminal
     generated/          Cliente do Prisma, gerado automaticamente e não versionado
 ```
@@ -32,8 +32,12 @@ backend/
 | GET | `/api/occurrences` | `200` com as 500 ocorrências aprovadas mais recentes, só com dados públicos |
 | POST | `/api/occurrences` | `204`, com a ocorrência guardada para análise |
 | GET | `/api/statistics` | `200` com o ano atual e o total de ocorrências aprovadas do ano |
+| GET | `/api/moderation/occurrences` | `200` com até 50 ocorrências e o total. Aceita `?status=`: `PENDING` (padrão), `APPROVED` ou `REJECTED` |
+| PATCH | `/api/moderation/occurrences/:id` | `204`, com a ocorrência aprovada ou recusada. `409` se ela já não está na situação informada |
 | GET | `/api/news` | `200` com as notícias mais recentes. Aceita `?limit=`, de 1 a 50 |
 | POST | `/api/contact` | `204`, com a mensagem do Fale Conosco guardada |
+
+As rotas de moderação respondem `401` sem login e `403` para contas sem permissão de moderador.
 
 O navegador acessa a API pelo mesmo endereço do site, no caminho `/api`. O Vite, em desenvolvimento,
 e o Nginx, em produção, repassam as chamadas. A API e o banco não ficam expostos fora do Docker.
@@ -48,7 +52,7 @@ Erros têm sempre o mesmo formato. Detalhes de erros internos ficam somente no l
 
 | Tabela | Conteúdo |
 |---|---|
-| `users` | Usuários. A senha é guardada somente como hash |
+| `users` | Usuários, com a permissão de moderador. A senha é guardada somente como hash |
 | `sessions` | Sessões abertas. Guarda somente o hash do código de acesso |
 | `occurrences` | Ocorrências registradas, com a situação: pendente, aprovada ou recusada |
 | `news` | Notícias |
@@ -96,7 +100,8 @@ Ainda não há recuperação de senha nem confirmação de e-mail, pois dependem
 ## Ocorrências
 
 - Registrar não exige conta. Se a pessoa estiver logada, a API ignora a sessão.
-- O banco guarda endereço, CEP, descrição e o ponto exato marcado no mapa. **Esses dados nunca saem pela API.**
+- O banco guarda endereço, CEP, descrição e o ponto exato marcado no mapa. **Endereço, CEP e ponto exato nunca saem
+  pela API.** A descrição é enviada somente a moderadores.
 - São públicos somente: tipo, bairro, município, data e posição arredondada para duas casas decimais, o que
   desloca o ponto em até cerca de 750 metros.
 - A API aceita somente pontos dentro do retângulo que envolve o estado do Rio de Janeiro.
@@ -107,6 +112,25 @@ Ainda não há recuperação de senha nem confirmação de e-mail, pois dependem
 
 Toda ocorrência entra como pendente. **Ninguém é avisado quando chega uma nova**: é preciso consultar a lista.
 
+A análise é feita na página `/moderacao`, que aparece no menu somente para moderadores. Não há limite de contas de
+moderador, e não fica registrado quem tomou cada decisão.
+
+#### Dar e retirar a permissão
+
+A permissão é dada somente por comando, nunca pelo site. A pessoa precisa antes criar a conta dela no site.
+
+| Ação | Comando |
+|---|---|
+| Ver os moderadores | `docker compose exec api yarn moderators list` |
+| Dar a permissão | `docker compose exec api yarn moderators add <e-mail>` |
+| Retirar a permissão | `docker compose exec api yarn moderators remove <e-mail>` |
+
+- **Confirme com a pessoa que a conta é dela.** O site não confirma o e-mail no cadastro, então alguém pode ter
+  criado a conta com o e-mail de outra pessoa. O comando mostra o nome e a data de criação da conta.
+- A mudança vale na hora, sem sair da conta. O link do menu aparece depois de recarregar a página.
+
+#### Analisar pelo terminal
+
 | Ação | Comando |
 |---|---|
 | Ver as pendentes, da mais antiga para a mais recente | `docker compose exec api yarn occurrences pending` |
@@ -115,10 +139,13 @@ Toda ocorrência entra como pendente. **Ninguém é avisado quando chega uma nov
 | Ver as aprovadas ou as recusadas | `docker compose exec api yarn occurrences approved` ou `rejected` |
 
 Em produção, troque `docker compose exec api yarn occurrences` por
-`docker compose -f compose.prod.yaml exec api node dist/scripts/occurrences.js`.
+`docker compose -f compose.prod.yaml exec api node dist/scripts/occurrences.js`. Faça o mesmo com `moderators`.
+
+#### O que o moderador vê e decide
 
 - O moderador vê tipo, descrição, bairro, município, data e posição aproximada. Endereço, CEP e ponto exato
   continuam ocultos.
+- As rotas de moderação têm limite próprio, de 300 chamadas por minuto para cada endereço IP.
 - A decisão pode ser mudada: basta aprovar uma recusada ou recusar uma aprovada.
 - Recusar não apaga o registro. O prazo de guarda das recusadas ainda não foi definido.
 - O bairro e o município aparecem no mapa como foram escritos. Confira-os antes de aprovar.

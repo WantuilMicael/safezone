@@ -16,15 +16,21 @@ const NAV_LINKS = [
   { to: '/quemsomos', label: 'Quem Somos' },
   { to: '/faleconosco', label: 'Fale Conosco' },
 ];
+const MODERATOR_LINKS = [
+  ...NAV_LINKS,
+  { to: '/moderacao', label: 'Moderação' },
+];
 
 export default function Header() {
   const { user, isLoading } = useAuth();
   const { statistics } = useOccurrences();
+  const isModerator = user?.isModerator ?? false;
+  const links = isModerator ? MODERATOR_LINKS : NAV_LINKS;
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className='header'>
+    <header className={isModerator ? 'header header--moderator' : 'header'}>
       <div className='header-content'>
         <Link to='/' className='header-brand'>
           <img src='/logo.png' alt='' width={44} height={44} />
@@ -39,7 +45,7 @@ export default function Header() {
           aria-label='Navegação principal'
           className={isMenuOpen ? 'header-nav header-nav--open' : 'header-nav'}
         >
-          {NAV_LINKS.map(({ to, label }) => (
+          {links.map(({ to, label }) => (
             <NavLink key={to} to={to} className='header-link label-lg'>
               {label}
             </NavLink>

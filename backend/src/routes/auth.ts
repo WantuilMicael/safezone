@@ -7,10 +7,9 @@ import {
   createSession,
   deleteSession,
   findSessionUser,
+  SESSION_COOKIE,
   SESSION_DURATION_SECONDS,
 } from '../services/session.js';
-
-const SESSION_COOKIE = 'safezone_session';
 
 const cookieOptions = {
   path: '/api',
@@ -58,8 +57,9 @@ const userResponseSchema = {
       properties: {
         name: { type: 'string' },
         email: { type: 'string' },
+        isModerator: { type: 'boolean' },
       },
-      required: ['name', 'email'],
+      required: ['name', 'email', 'isModerator'],
     },
   },
   required: ['user'],
